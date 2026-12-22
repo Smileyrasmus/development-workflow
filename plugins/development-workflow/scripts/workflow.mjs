@@ -7,6 +7,7 @@ import { revision, readiness } from './lifecycle.mjs'
 import { reviewGate } from './review.mjs'
 import { taskUpdate, boardPlan } from './providers.mjs'
 import { selectNext, held, dependenciesReady } from './queue.mjs'
+import { migrate } from './migration.mjs'
 
 // Pure proposals. The agent reconciles each result against live evidence before any write.
 function validationKinds(plans) {
@@ -148,6 +149,8 @@ export function decide(operation, data) {
   switch (operation) {
     case 'board':
       return boardPlan(data)
+    case 'pilot':
+      return migrate(data)
     default:
       throw Error('Unknown operation')
   }

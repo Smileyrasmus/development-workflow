@@ -1,11 +1,13 @@
 {
   "name": "development-workflow",
   "private": true,
-  "description": "Development workflow plugin and test tooling",
+  "description": "Development workflow plugin design and specification tooling",
   "engines": {
     "node": ">=22.20.0"
   },
   "scripts": {
+    "spec": "openspec",
+    "validate": "openspec validate --all --strict",
     "test": "node --test"
   },
   "devDependencies": {

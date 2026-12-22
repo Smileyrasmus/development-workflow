@@ -65,5 +65,6 @@ export function route(operation, capabilities = {}) {
   if (operation === 'integration') return { references: ['integration.md'], unavailable: [] }
   if (operation === 'providers') return { references: ['providers.md'], unavailable: [] }
   if (operation === 'queue') return { references: ['queue.md'], unavailable: [] }
+  if (operation === 'migration') return { references: ['migration.md'], unavailable: [] }
   return { references: [], unavailable: [operation] }
 }

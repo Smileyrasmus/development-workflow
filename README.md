@@ -5,7 +5,7 @@ The setup, workflow, continuous development and usage skills share a repository 
 Use Markdown or an authorised Todoist connection. The agent coordinates the work in a session.
 The Node helpers check decisions against supplied evidence. No background scheduler runs.
 
-To authorise a batch, name
+See the [combined review guide](REVIEW.md) for a walkthrough. To authorise a batch, name
 the outcomes and specify the stopping point. For example, “Take every currently approved
 specification in this project through planning, implementation, tests and independent
 review. Stop before merging.” To limit a run, name only the existing plans you want.
@@ -36,5 +36,7 @@ Use Git and a supported Node LTS (minimum 22.20.0) with pnpm 11. Run from the re
 
     pnpm install --frozen-lockfile --ignore-scripts
     pnpm test
+    pnpm run validate
 
-Superpowers is the preferred engineering companion.
+See [design](DESIGN.md). Pending changes live in openspec/changes. Validation does not
+grant merge or archive approval. Superpowers is the preferred engineering companion.

@@ -1,6 +1,6 @@
 ---
 name: development-workflow
-description: Manage selected development work, investigate, plan approved specifications, implement an authorised queue, review changes, reconcile a Todoist development board. Skip ordinary questions.
+description: Manage selected development work, investigate, plan approved specifications, implement an authorised queue, review changes, reconcile a Todoist development board or rehearse Gaussian Splat migration. Skip ordinary questions.
 ---
 
 Identify the requested outcome, authority and repository. For all managed work use the [continuous-development skill](../continuous-development/SKILL.md) at entry and before each substantial unit, even without a queue. Include fresh continuity input with next, review and transition. Check continuity before using a result. Stop applies even during review. For managed work follow [accounting](references/accounting.md) automatically from entry to exit. Use the absolute installed plugin root for scripts and the target repo as working directory. Run node scripts/policy.mjs OPERATION. Read development-workflow.json and explicitly selected machine settings. Resolve conflicts conservatively. With no Node use read-only Markdown guidance and report disabled automation.
@@ -15,6 +15,7 @@ Load only relevant references. Start with queue for an autonomous grant covering
 - integration — [worktrees and combined testing](references/integration.md)
 - providers — [Todoist or Markdown](references/providers.md)
 - queue — [selection, checkpoints and continuation](references/queue.md)
+- migration — [read-only adoption pilot](references/migration.md)
 - For companion procedures use [compatibility](references/compatibility.md).
 
 ## Execute a grant
@@ -26,4 +27,4 @@ Use node scripts/workflow.mjs with one operation and JSON on standard input. It 
 3. For implement or resume use integration guidance. Work test-first in dependency order. Follow the lifecycle reference for each red and green cycle, including fixes. Run the full applicable suite and commit scoped work. Supply cycles and checkedCycles receipts as defined in the review reference. Observe run limits and exclusions. For verify pass the tested commit and independent code proof. Each proof uses review request fields, including matching phase, author, revision, receipts and checks. Never invent passing evidence. On rejection use reject with verdict. Preserve unresolved blockers and reselect other eligible work.
 4. Save the verified update and synchronise only authorised provider changes. Re-select until exhausted or paused. Report held items and the exact combined review checkout. Human review is the terminal agent stage. Only a human accepts and completes work. Permanent integration requires separate confirmation.
 
-The board operation takes the snapshot defined in the provider reference. Keep private IDs and evidence local. No operation grants spending, shutdown, publishing or destructive authority.
+The board and pilot operations take the snapshots defined in their references. Keep private IDs and evidence local. No operation grants spending, shutdown, publishing or destructive authority.

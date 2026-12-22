@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  This repository designs a reusable Codex development workflow plugin.
+  OpenSpec owns durable requirements. Use Superpowers engineering practices where compatible.
+  Keep proposed capabilities in changes until approved. File presence never proves approval.
+  Keep user identity, task provider IDs, usage records and machine settings out of version control.
+  The user alone accepts work. Permanent integration and publication require explicit authority.
