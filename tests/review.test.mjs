@@ -13,6 +13,7 @@ const cycle = {
   passed: true,
 }
 import { roleFor } from '../plugins/development-workflow/scripts/reviewer.mjs'
+import { revision } from '../plugins/development-workflow/scripts/lifecycle.mjs'
 const receipt = {
   phase: 'code', definitionVersion: roleFor('code').version, observations: {AC1:'db-test'},
   checkedCycles: true,
@@ -53,7 +54,8 @@ test('one specialist may cover both roles but cannot self-review', () => {
   assert.equal(reopen('REOPEN_IMPLEMENTATION'), 'Implementing')
 })
 test('risk, targeted recheck and advisory', () => {
-  const draft = { ...req, phase: 'spec', risk: 'complex', receipts: [] }
+  const spec = '### Requirement: AC1\n#### Scenario: import\n- **WHEN** importing\n- **THEN** check duplicates'
+  const draft = { ...req, phase: 'spec', risk: 'complex', receipts: [], spec, capability:'db', revision:revision(spec) }
   assert.equal(reviewGate(draft).ready, false)
   assert.ok(reviewGate({ ...draft, risk: 'routine', required: [], selfChecked: true }).ready)
   assert.equal(

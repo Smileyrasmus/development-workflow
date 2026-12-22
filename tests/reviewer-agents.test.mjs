@@ -83,3 +83,13 @@ test('RA7 score live cases separately and distinguish unavailable evaluations', 
     assert.deepEqual(evaluate(changed).failed,[id])
   }
 })
+
+test('RA5 RA6 self-checks still need valid inputs and warning dispositions', () => {
+  const run = (spec,dispositions) => reviewGate({phase:'spec',risk:'routine',selfChecked:true,
+    author:'author',capability:'example',criteria:['Example'],revision:revision(spec),spec,dispositions})
+  assert.equal(run(cases.S1.split('- **THEN**')[0]).ready,false)
+  assert.equal(run(cases.S1).ready,false)
+  assert.equal(run(cases.S4).ready,true)
+  const warning = cases.S4.replace('display the number','if available, display the number')
+  assert.equal(run(warning,{'alternative-trigger:7':'Same export, count already present.'}).ready,true)
+})

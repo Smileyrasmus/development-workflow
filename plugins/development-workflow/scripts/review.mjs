@@ -18,9 +18,11 @@ function checkCoverage(request, accepted) {
   }
   for (const finding of report.findings) {
     if (finding.severity === 'error') return block(finding.check)
-    if (!accepted.some(r => text(r.dispositions?.[finding.id])))
+    const reviewers = accepted.length ? accepted : [request]
+    if (!reviewers.some(r => text(r.dispositions?.[finding.id])))
       return block('Undisposed warning: ' + finding.id)
   }
+  if (!accepted.length) return
   for (const r of accepted) {
     if (r.phase !== request.phase || r.definitionVersion !== report.definitionVersion)
       return block('Reviewer definition or phase mismatch')
@@ -97,9 +99,9 @@ export function reviewGate(request) {
   if (roles.size) return block('missing independent coverage: ' + [...roles].join(', '))
   if (independent || required.length) {
     if (criteria.some((id) => !covered.has(id))) return block('unverified criterion')
-    const missing = checkCoverage(request, accepted)
-    if (missing) return missing
   } else if (request.selfChecked !== true) return block('self-check required')
+  const missing = checkCoverage(request, independent || required.length ? accepted : [])
+  if (missing) return missing
   return {
     ready: true,
     action:
