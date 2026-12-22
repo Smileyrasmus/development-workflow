@@ -112,6 +112,17 @@ async function engine() {
   }}
 }
 
+// A destination may already contain the active proposal. Its disappearance
+// is valid only when the file is present under the corresponding new archive.
+function archivedMove(name, files, archives) {
+  if (files.has(name) || !name.startsWith(prefix) || name.startsWith(archiveRoot)) return false
+  return [...archives].some(folder => {
+    const id = folder.slice(archiveRoot.length + 11)
+    const active = prefix + id
+    return name.startsWith(active+'/') && files.has(folder+name.slice(active.length))
+  })
+}
+
 function verifyExisting(input, repo, files, baseline, tools, temp) {
   const {head, base, target, promotion, correction} = input
   if (input.changes?.length || (promotion && correction)) throw Error('Ambiguous consolidation scope')
@@ -128,6 +139,8 @@ function verifyExisting(input, repo, files, baseline, tools, temp) {
     specs.push(name)
     evidence = correction
   } else {
+    const removed = []
+    const covered = new Set()
     for (const name of changed) {
       if (name.startsWith(archiveRoot)) {
         const archive = name.split('/').slice(0,4).join('/')
@@ -136,23 +149,35 @@ function verifyExisting(input, repo, files, baseline, tools, temp) {
         archives.add(archive)
       } else if (name.startsWith('openspec/specs/') && name.endsWith('/spec.md') && files.has(name)) {
         specs.push(name)
-      } else throw Error('Unresolved promotion change: '+name)
+      } else if (!files.has(name)) removed.push(name)
+      else throw Error('Unresolved promotion change: '+name)
+    }
+    for (const name of removed) {
+      if (!archivedMove(name, files, archives)) throw Error('Unresolved promotion change: '+name)
     }
     if (!specs.length && !archives.size) {
       if (!input.unchanged?.regression?.trim()) throw Error('Supply reviewed unchanged-behavior evidence')
       evidence = input.unchanged
     }
     for (const folder of archives) {
-      if (!files.has(folder+'/proposal.md')) throw Error('Incomplete archive: '+folder)
+      if (!files.has(folder+'/proposal.md') ||
+          !/^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*$/.test(folder.slice(archiveRoot.length)))
+        throw Error('Incomplete archive: '+folder)
+      let count = 0
       for (const delta of files.keys()) {
         if (delta.startsWith(folder+'/specs/') && delta.endsWith('/spec.md')) {
           const canonical = 'openspec'+delta.slice(folder.length)
           if (!files.has(canonical)) throw Error('Missing canonical file: '+canonical)
+          covered.add(canonical)
+          count++
           if (!specs.includes(canonical)) specs.push(canonical)
         }
       }
+      if (!count) throw Error('Missing delta history: '+folder)
     }
-    if (specs.length && !archives.size) throw Error('Missing promotion history')
+    for (const name of specs) {
+      if (!covered.has(name)) throw Error('Missing promotion history for '+name)
+    }
   }
   tools.validate(temp)
   checkInputs(input,repo.git)
@@ -225,6 +250,7 @@ export async function consolidate(input) {
     for (const name of new Set([...baseline.keys(),...files.keys()])) {
       if (files.get(name)?.oid === baseline.get(name)?.oid) continue
       if (selected.some(c=>name.startsWith(c.folder+'/'))) continue
+      if (already && archivedMove(name, files, changes.map(c=>c.archive))) continue
       if (already && specs.has(name) && files.has(name) &&
           repo.blob(files.get(name).oid).toString() === specs.get(name).after) continue
       throw Error('Unselected OpenSpec edit: '+name)

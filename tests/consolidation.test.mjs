@@ -173,3 +173,27 @@ test('SC4 existing OpenSpec repositories inherit the publication gate unless exp
   fs.writeFileSync(path.join(root,'development-workflow.json'),'{"mode":"markdown"}')
   assert.equal(loadPolicy(root).settings.mode,'markdown')
 })
+
+const existing='# Reports Specification\n\n## Purpose\n\n'+purpose+'\n\n## Requirements\n\n'+delta('Old')
+test('SC2 SC3 SC5 retry and promote an archived proposal already on the destination',async t=>{
+  const {run,git,options}=fixture(t,put=>{
+    put(canonical,existing)
+    put(change+'/proposal.md','# Feature\n')
+    put(file,fresh)
+  })
+  const result=await run({preview:await run()})
+  git('merge','--ff-only',result.commit)
+  const head=result.commit
+  const retry=await run({head})
+  assert.equal(retry.already,true)
+  const promoted=await run({head,changes:undefined,promotion:true})
+  assert.equal(promoted.tree,result.tree)
+  assert.equal(git('rev-parse','main'),options.base)
+})
+test('SC5 unrelated history cannot justify changed canonical requirements',async t=>{
+  const {run,git,put,commit}=fixture(t, put=>put(canonical,existing))
+  git('rm','-qr',change)
+  put(archive+'/proposal.md','Unrelated')
+  put(canonical,existing+'\n'+delta('Unexpected'))
+  await assert.rejects(run({head:commit(),changes:undefined,promotion:true}),/archive|history/)
+})
