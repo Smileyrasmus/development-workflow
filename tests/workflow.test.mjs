@@ -195,7 +195,10 @@ test('implementation-only grant can verify what it starts', () => {
     commit: 'tested',
     proof: proof('code', 'tested'),
   }
-  assert.equal(transition(active, event).stage, 'Human review')
+  const verified = transition(active, event)
+  assert.equal(verified.stage, 'Human review')
+  assert.deepEqual(verified.verifiedWith, limited)
+  assert.equal(transition(verified, { action: 'reject', verdict: 'REOPEN_IMPLEMENTATION' }).verifiedWith, undefined)
   assert.throws(() => transition({ ...active, startedWith: undefined }, event))
 })
 

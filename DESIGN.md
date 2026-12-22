@@ -11,6 +11,14 @@
 
 The user authorised proceeding to planning following revision `878663f`. Review and correct specs internally until blockers are verified closed. Present a ready revision once. If a necessary human decision prevents progress, ask the specific question without submitting an unfinished spec for approval.
 
+## Marketplace skill design
+
+Put repeatable work in versioned, tested scripts. Keep SKILL.md and its references focused on decisions, permissions, short invocations and how to interpret results. Apply this to every skill published in this marketplace.
+
+Provide a command for each repeatable operation. Accept structured input through a file or standard input when a short argument list is insufficient. Let the script validate inputs, report errors, reconcile retries and verify the outcome. Keep credentials outside inputs and logs. A caller should never have to assemble an inline program from module imports or paste a long shell pipeline.
+
+For host-only operations such as reading account limits, let the agent make the host call and pass its result to a script. Keep the mapping and validation in the script. Test commands against fixtures, including failed or uncertain writes. Review new skills against this standard before publication.
+
 ## Reading a change
 
 Start with the change proposal for motivation and the capability spec for observable behavior. Read linked definitions, applicable repository rules and existing accepted requirements for the affected area. During execution also use the approved design, relevant plan and current verification evidence. A reviewer should be able to evaluate an individual scenario from its stated preconditions and requirement without this conversation. Strict validation checks formatting and structure. Review checks meaning, missing cases and contradictions.

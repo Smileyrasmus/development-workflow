@@ -19,6 +19,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       {
         provider,
         destination,
+        review: settings.review,
+        development: settings.development,
         merge,
         publish,
         writable,
@@ -63,6 +65,7 @@ export function route(operation, capabilities = {}) {
   if (operation === 'lifecycle') return { references: ['lifecycle.md'], unavailable: [] }
   if (operation === 'review') return { references: ['review.md'], unavailable: [] }
   if (operation === 'integration') return { references: ['integration.md'], unavailable: [] }
+  if (operation === 'pull-request') return { references: ['github.md'], unavailable: [] }
   if (operation === 'providers') return { references: ['providers.md'], unavailable: [] }
   if (operation === 'queue') return { references: ['queue.md'], unavailable: [] }
   if (operation === 'migration') return { references: ['migration.md'], unavailable: [] }

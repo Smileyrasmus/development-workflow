@@ -10,6 +10,12 @@ Run readiness({spec,approval,criteria,plans},inputs) before readiness and again 
 
 Small local simplifications may travel with a change within existing tests. Save deferred items via noteMaintenance(sharedRoot,{area,text}) in the Git common workflow directory, serially. Group by area, surface serious risks immediately, deduplicate before suggesting and never promote ideas automatically.
 
+## Corrections and decision history
+
+Before changing behavior, identify the affected requirements and inspect related accepted specifications and active changes. Include the criterion IDs and compatibility conclusion in review evidence. For an implementation fix within existing intent, keep the requirements stable and add a regression test. For a clarification, record the previous interpretation, human decision, rationale and affected scenarios in the active design. Keep enough history to understand a squashed commit.
+
+When observable requirements change, amend the active OpenSpec change or create a focused delta against an already integrated capability. Preserve earlier decisions, review the revised requirements, record fresh approval for their digest and refresh affected plans and tests. Never transfer an approval to edited requirements. Reconcile overlapping changes at integration.
+
 ## Red, green, refactor
 
 Use the compatible Superpowers TDD procedure when available. Plan small cycles per behavior and per review fix. Write the test first and run it against the unchanged behavior. Observe the expected assertion failure. Investigate an unexpected pass or infrastructure error before writing the fix. Make the smallest correct change, rerun the same test, then refactor while green. Repeat and run all applicable regression checks. Save concise evidence with the existing checkpoint. No extra card, commit or reviewer per cycle.

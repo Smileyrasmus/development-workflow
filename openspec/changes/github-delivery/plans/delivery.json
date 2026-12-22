@@ -1,0 +1,25 @@
+[
+  {
+    "id": "pr-delivery",
+    "after": [],
+    "criteria": [
+      "GH1",
+      "GH2",
+      "GH3",
+      "GH4",
+      "GH5"
+    ],
+    "inputs": "7f0f9fba4f1482c3f18143e8b431bce9cd74cdcf:d0154825dbc07f422a63c89eb9bb0daa12cf68663b44260585ddcd9388599b2e",
+    "steps": [
+      "GH2 GH4: Test selection independent of Markdown and Todoist. Add optional review and development settings to adopt and policy. Resolve feature and promotion bases before branching. Block protected, missing and ambiguous routes.",
+      "GH1 GH3: Test pure workflow CLI proposals using trusted normalized GitHub snapshots. Require human-review stage, approved requirements digest, fresh reviewed head/base, tested tree and checks. Build a pinned spec link, safe optional numeric Refs and local description. Reject closing references. Reconcile exact open PRs, pending writes, missing authority, draft conversion and remote verification. No issue operations.",
+      "GH5: Exercise stale head/base/tree, integrationGate prerequisites, exact approval per route, and post-merge destination verification. Document host reads, explicit permissions, rechecks, and recovery in skill and README. Run regression checks and independent review."
+    ],
+    "checks": [
+      "node --test",
+      "openspec validate --all --strict",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped plugin and test commit. Retain prior local review and existing PRs."
+  }
+]
