@@ -8,6 +8,7 @@ import { reviewGate } from './review.mjs'
 import { taskUpdate, boardPlan } from './providers.mjs'
 import { selectNext, held, dependenciesReady } from './queue.mjs'
 import { migrate } from './migration.mjs'
+import { pullRequest } from './github.mjs'
 
 // Pure proposals. The agent reconciles each result against live evidence before any write.
 function validationKinds(plans) {
@@ -51,6 +52,7 @@ export function transition(item, event) {
       delete updated.planHash
     }
     delete updated.verifiedCommit
+    delete updated.verifiedWith
     delete updated.startedWith
     delete updated.stable
     return updated
@@ -117,7 +119,10 @@ export function transition(item, event) {
   }
   if (item.stage === 'Implementing' && action === 'verify') {
     verify('code', event.commit)
-    return move({ stage: 'Human review', verified: true }, { verifiedCommit: event.commit })
+    return move({ stage: 'Human review', verified: true }, {
+      verifiedCommit: event.commit,
+      verifiedWith: structuredClone(grant),
+    })
   }
   throw Error('Unsupported transition')
 }
@@ -147,6 +152,8 @@ export function decide(operation, data) {
     return { result, continuity }
   }
   switch (operation) {
+    case 'pull-request':
+      return pullRequest(data)
     case 'board':
       return boardPlan(data)
     case 'pilot':

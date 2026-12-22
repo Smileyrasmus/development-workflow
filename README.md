@@ -11,6 +11,12 @@ specification in this project through planning, implementation, tests and indepe
 review. Stop before merging.” To limit a run, name only the existing plans you want.
 Human acceptance, Todoist completion and permission to merge remain separate.
 
+## GitHub review
+
+Set `"review": "github"` in development-workflow.json for [ready-for-review pull requests](plugins/development-workflow/skills/development-workflow/references/github.md). Use `"destination": "main"` for a single target. Add `"development": "develop"` to send features to develop and promote through a separate PR to main. Omit review for the existing local workflow.
+
+Keep Markdown or Todoist for work ordering. A human can point to an issue for background. The workflow leaves issues alone. Authorising implementation includes the final feature push and ready PR after testing and independent review. A local-only instruction overrides that default. Promotion and merging require separate authority.
+
 ## Shared allowance
 
 Managed work uses [continuous development](plugins/development-workflow/skills/continuous-development/SKILL.md). Default warnings start at 80% consumed. Development pauses at 90% on either window. Preferences are per machine. Ask setup to change them or request a temporary pair for one run. Fresh host readings are required for unattended work. A same-chat wake requires separate authority and a verified native scheduler. The agent performs the host actions. The scripts do not monitor usage between checks.

@@ -50,6 +50,8 @@ export function preview(repo, choices = {}) {
   const proposed = {
     destination,
     provider: choices.provider ?? 'markdown',
+    review: choices.review,
+    development: choices.development,
     writable: choices.writable === true,
     order: choices.order ?? 'manual',
     mode: choices.mode ?? 'openspec',
