@@ -14,6 +14,8 @@ Confirm the canonical github.com repository and fetch current branches. Use the 
 
 ## Publish after verification
 
+For OpenSpec projects follow [consolidation](consolidation.md) first. Pass the actual project mode and the consolidation result for publication, integration and confirmation. Recheck that the links point to the verified canonical requirements and archive.
+
 Use phase publish with the same routing fields and these inputs. Supply trusted snapshots only.
 
 - item comes from the successful verify transition at Human review. Check the versioned specification at head against the approved text. For a promotion obtain fresh verification for its complete source revision.

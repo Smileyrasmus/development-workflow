@@ -34,7 +34,25 @@ function verify(data, route) {
     throw Error('Missing or stale PR verification')
 }
 
-function describe({ description = {}, safeIssue, repo, head }) {
+function verifySpecs(data, route) {
+  const c = data.consolidation
+  if (data.config.mode !== 'openspec') return
+  const correction = c?.kind === 'correction'
+  const unchanged = (correction || data.promotion) && c?.evidence?.regression?.trim()
+  if (!c || c.commit !== data.head || c.base !== data.base || c.tree !== data.tree ||
+      c.target !== route.target || c.strict !== true || c.consistency !== 'verified' ||
+      (data.promotion ? c.kind !== 'promotion' : !correction && c.kind !== 'feature') ||
+      (c.kind === 'feature' && (!Array.isArray(c.approvals) || !c.approvals.includes(data.item.approval))) ||
+      typeof c.summary !== 'string' || !c.summary.trim() || /#\d|\/issues\/\d/i.test(c.summary) ||
+      !Array.isArray(c.specs) || !Array.isArray(c.changes) ||
+      !c.specs.every(p => branch(p) && p.startsWith('openspec/specs/') && p.endsWith('/spec.md')) ||
+      !c.changes.every(p => branch(p) && /^openspec\/changes\/archive\/[\w.-]+$/.test(p)) ||
+      (correction && (!unchanged || !c.specs.includes(c.evidence.path) || !c.evidence.requirement?.trim())) ||
+      (!unchanged && (!c.specs.length || !c.changes.length)))
+    throw Error('Missing or stale consolidation evidence')
+}
+
+function describe({ description = {}, safeIssue, repo, head, config, consolidation }) {
   const { path, summary, steps, results, risks, rollback } = description
   // Only the dedicated reference field can mention issues.
   const fields = [summary, steps, results, risks, rollback]
@@ -43,7 +61,13 @@ function describe({ description = {}, safeIssue, repo, head }) {
         /#\d|\/issues\/\d/i.test(value)) ||
       (safeIssue !== undefined && !positive(safeIssue)))
     throw Error('Incomplete or unsafe PR description')
-  return [summary, 'Specification: https://github.com/' + repo + '/blob/' + head + '/' + path,
+  const url = 'https://github.com/' + repo
+  const links = config.mode === 'openspec' ? [
+    consolidation.summary,
+    ...consolidation.specs.map(p => 'Specification: '+url+'/blob/'+head+'/'+p),
+    ...consolidation.changes.map(p => 'Decision history: '+url+'/tree/'+head+'/'+p),
+  ] : ['Specification: '+url+'/blob/'+head+'/'+path]
+  return [summary, ...links,
     'Verification: ' + steps, 'Results: ' + results, 'Risks: ' + risks,
     'Rollback: ' + rollback, ...(safeIssue ? ['Refs #' + safeIssue] : [])].join('\n\n')
 }
@@ -133,6 +157,7 @@ export function pullRequest(data) {
   const route = routeFor(data)
   if (data.phase === 'route') return route
   verify(data, route)
+  verifySpecs(data, route)
   if (data.phase === 'publish') return publish(data, route)
   if (data.phase === 'integrate' || data.phase === 'confirm') return integration(data, route)
   throw Error('Unknown PR phase')

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pre-pr-spec-consolidation",
+    "after": [],
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4",
+      "SC5"
+    ],
+    "inputs": "e69f6b6777fb54f92e74affc8d52bf51c4781d78:6d70f40335ecf9ab38b3db03ace39d4a56f604293d4d8d184edbb3f94d7f77b5",
+    "steps": [
+      "SC1 Test explicit selected change IDs, stable approval digests, dependency ordering, clean isolated feature and pinned base. Detect historical baselines and overlaps.",
+      "SC2 SC3 Use locked OpenSpec 2.4.1 engine on isolated tracked input copies. Preview changes and archive paths first. Compare fresh inputs, generate a Git tree with a private index, validate before returning candidate commit. Fail closed on collisions, preserve unrelated bytes, user files and prior archives. Reuse an identical candidate on retry.",
+      "SC4 SC5 Require verified consolidation evidence bound to head/base/tree at PR and integration for OpenSpec projects. Include pinned links. Rehearse conflicts, stale checks, direct route, development promotion, rejection, post-merge verification and behavior-preserving correction. Keep Markdown-only routing and existing authority.",
+      "Document short script invocations and semantic review. Run full tests and validation, independently review exact revision. No historical reconciliation."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped implementation commits. Preserve review evidence and unrelated work."
+  }
+]

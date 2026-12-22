@@ -165,3 +165,35 @@ test('GH3 GH5 blocking a verified outcome suspends publication and integration',
   assert.throws(() => run({ ...held, phase: 'integrate' }), /verification/)
   assert.throws(() => run({ ...request, item: { ...verified, labels: ['needs-input'] } }), /verification/)
 })
+
+const prepared = {
+  commit:head, base, tree, target:'main', kind:'feature', approvals:[approval],
+  changes:['openspec/changes/archive/2026-12-22-feature'], specs:['openspec/specs/example/spec.md'],
+  strict:true, consistency:'verified', summary:'Add verified export requirements',
+}
+const scoped = {...request, config:{...config,mode:'openspec'}, consolidation:prepared}
+test('SC4 OpenSpec publication and integration require current consolidated evidence', () => {
+  for(const phase of ['publish','integrate','confirm']) {
+    assert.throws(()=>run({...scoped,phase,consolidation:null}),/consolidation/)
+    for(const patch of [{commit:tree},{base:head},{target:'dev'},{tree:head},{strict:false},
+      {consistency:'conflict'},{approvals:[]},{changes:[]},{specs:['../outside']}]) {
+      assert.throws(()=>run({...scoped,phase,consolidation:{...prepared,...patch}}),/consolidation/)
+    }
+  }
+  const {body}=run(scoped)
+  assert.ok(body.includes('/blob/'+head+'/'+prepared.specs[0]))
+  assert.ok(body.includes('/tree/'+head+'/'+prepared.changes[0]))
+  assert.ok(!body.includes(description.path))
+  assert.ok(body.includes(prepared.summary))
+  assert.equal(run({...scoped,config:{...config,mode:'markdown'},consolidation:null}).action,'create')
+})
+test('SC5 a promotion needs a fresh review of its own result',()=>{
+  const promotion={...scoped,promotion:true,config:{...scoped.config,development:'develop'},
+    reviewed:{...reviewed,source:'develop'}}
+  assert.throws(()=>run(promotion),/consolidation/)
+  assert.equal(run({...promotion,consolidation:{...prepared,kind:'promotion'}}).action,'create')
+  const merged={...pr,commit:'d'.repeat(40),merged:true}
+  const confirm={...scoped,phase:'confirm',merged,destination:{repo,branch:'main',tip:merged.commit,tree}}
+  assert.equal(run(confirm).action,'integrated')
+  assert.equal(run({...confirm,destination:{...confirm.destination,tree:base}}).action,'pending')
+})

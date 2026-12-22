@@ -10,6 +10,7 @@ import { taskUpdate, boardPlan } from './providers.mjs'
 import { selectNext, held, dependenciesReady } from './queue.mjs'
 import { migrate } from './migration.mjs'
 import { pullRequest } from './github.mjs'
+import { loadPolicy } from './policy.mjs'
 
 // Pure proposals. The agent reconciles each result against live evidence before any write.
 function validationKinds(plans) {
@@ -180,13 +181,11 @@ export function decide(operation, data) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    console.log(
-      JSON.stringify(
-        decide(process.argv[2], JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))),
-        null,
-        2,
-      ),
-    )
+    const operation = process.argv[2]
+    const data = JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))
+    if (operation === 'pull-request' && loadPolicy().settings.mode === 'openspec')
+      data.config = { ...data.config, mode: 'openspec' }
+    console.log(JSON.stringify(decide(operation, data), null, 2))
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

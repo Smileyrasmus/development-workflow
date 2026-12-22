@@ -1,6 +1,6 @@
 {
   "name": "development-workflow",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Coordinate scoped engineering work, project setup and local usage reporting.",
   "skills": "./skills/"
 }
