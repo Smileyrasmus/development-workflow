@@ -1,0 +1,28 @@
+[
+  {
+    "id": "reviewer-agents",
+    "after": [],
+    "criteria": [
+      "RA1",
+      "RA2",
+      "RA3",
+      "RA4",
+      "RA5",
+      "RA6",
+      "RA7"
+    ],
+    "inputs": "f0b7716f5cc5c11b80cbc52a99c79ce19217ea92:d56845c4f5762ee2d02d063514fa7a2a8db0b9168ea86936c174a266d99f596d",
+    "steps": [
+      "RA1 RA5 Test role dispatch and a structured CLI. Package three read-only role definitions with version hashes. Preserve existing risk and specialist decisions.",
+      "RA2 RA3 RA4 Test fenced scenarios, branch warnings, incomplete plans, cycles and negative controls. Phase validators identify locations, revisions and required checks.",
+      "RA6 Test missing and stale evidence and wire reviewer receipts into workflow review and transitions. Derive scenario inventory from actual source and require warning dispositions. Preserve non-independent self checks.",
+      "RA7 Add exact original and corrected cases, semantic variant and controls for all roles. Run deterministic tests separately from blind live reviewer evaluations. Document invocation and results. Run full checks and independent review."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped implementation commits. Preserve review evidence and unrelated work."
+  }
+]

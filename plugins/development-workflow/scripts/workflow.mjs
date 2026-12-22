@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { revision, readiness } from './lifecycle.mjs'
 import { reviewGate } from './review.mjs'
+import { inspectReview, roleFor } from './reviewer.mjs'
 import { taskUpdate, boardPlan } from './providers.mjs'
 import { selectNext, held, dependenciesReady } from './queue.mjs'
 import { migrate } from './migration.mjs'
@@ -79,6 +80,7 @@ export function transition(item, event) {
       throw Error('Unmatched review revision or phase')
     const result = reviewGate({
       ...proof,
+      plans: event.plans,
       validationKinds: phase === 'code' ? validationKinds(item.plans) : undefined,
       criteria: item.criteria,
       risk: item.risk,
@@ -133,7 +135,17 @@ export function decide(operation, data) {
     const input = data.continuity ?? {}
     let continuity = coordinate(input)
     if (continuity.action === 'stop') return { action: 'stop', ready: false, continuity }
-    if (operation === 'dispatch') return { result: prepareDispatch(data), continuity }
+    if (operation === 'dispatch') {
+      const result = prepareDispatch(data)
+      if (result.action === 'dispatch' && data.phase !== undefined) {
+        try {
+          result.definition = roleFor(data.phase)
+        } catch (error) {
+          return { result: { action: 'park', reason: error.message }, continuity }
+        }
+      }
+      return { result, continuity }
+    }
     if (operation === 'next') {
       const defer = new Set()
       const decision = selectNext(data.items, data.grant, (item) => {
@@ -154,6 +166,10 @@ export function decide(operation, data) {
   switch (operation) {
     case 'pull-request':
       return pullRequest(data)
+    case 'review-role':
+      return roleFor(data.phase)
+    case 'review-input':
+      return inspectReview(data)
     case 'board':
       return boardPlan(data)
     case 'pilot':

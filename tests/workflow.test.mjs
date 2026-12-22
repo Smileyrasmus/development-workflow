@@ -36,6 +36,7 @@ const plans = [
     rollback: 'revert',
   },
 ]
+import { roleFor } from '../plugins/development-workflow/scripts/reviewer.mjs'
 const proof = (phase, rev) => ({
   phase,
   revision: rev,
@@ -55,6 +56,7 @@ const proof = (phase, rev) => ({
   receipts: [
     {
       reviewer: 'independent',
+      phase, definitionVersion: roleFor(phase).version, observations: {history:'verified history'},
       checkedCycles: true,
       revision: rev,
       coverage: ['general'],

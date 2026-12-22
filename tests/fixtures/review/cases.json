@@ -1,0 +1,68 @@
+{
+  "S1": "### Requirement: Example\n\n#### Scenario: A small adjustment is proposed\n\n- **WHEN** a correction restores behavior already required by the specification\n- **THEN** record the applicable requirement and regression evidence without creating an artificial delta\n- **AND** if the adjustment changes intended behavior instead, require a revised active change or a new focused delta with fresh approval.",
+  "S2": "### Requirement: Example\n\n#### Scenario: A correction restores specified behavior\n\n- **WHEN** a correction restores behavior already required by the specification\n- **THEN** record the applicable requirement and regression evidence without creating a new specification delta.\n\n#### Scenario: An adjustment changes intended behavior\n\n- **WHEN** an adjustment changes what the system is expected to do\n- **THEN** revise the active change or create a focused delta for an integrated capability\n- **AND** obtain fresh human approval of the revised requirements before implementation.",
+  "S3": "### Requirement: Example\n\n#### Scenario: A small adjustment is proposed\n\n- **WHEN** a correction restores behavior already required by the specification\n- **THEN** record the applicable requirement and regression evidence without creating an artificial delta\n- **AND** a change to the intended behavior requires a revised specification and fresh approval.",
+  "S4": "### Requirement: Example\n\n#### Scenario: An approved export completes\n\n- **WHEN** the approved export completes\n- **THEN** display the exported file name\n- **AND** display the number of records written.",
+  "P1": [
+    {
+      "id": "restore",
+      "criteria": [
+        "A"
+      ],
+      "after": [],
+      "inputs": "base",
+      "steps": [
+        "Run import"
+      ],
+      "checks": [
+        "Confirm successful import"
+      ],
+      "rollback": "Revert commit"
+    }
+  ],
+  "P2": [
+    {
+      "id": "restore",
+      "criteria": [
+        "A"
+      ],
+      "after": [],
+      "inputs": "base",
+      "steps": [
+        "Inject failure midway through import"
+      ],
+      "checks": [
+        "Compare restored data to pre-import snapshot"
+      ],
+      "rollback": "Revert commit"
+    }
+  ],
+  "I1": {
+    "before": "assert.deepEqual(rows, original)",
+    "after": "assert.ok(rows)",
+    "cycles": [
+      {
+        "criterion": "A",
+        "revision": "abc",
+        "test": "restore",
+        "failure": "partial writes",
+        "expectedFailure": true,
+        "passed": true
+      }
+    ]
+  },
+  "I2": {
+    "before": "assert.deepEqual(rows, original)",
+    "after": "assert.deepEqual(rows, original)",
+    "cycles": [
+      {
+        "criterion": "A",
+        "revision": "abc",
+        "test": "restore",
+        "failure": "partial writes",
+        "expectedFailure": true,
+        "passed": true
+      }
+    ]
+  }
+}

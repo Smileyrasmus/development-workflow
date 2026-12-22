@@ -12,7 +12,9 @@ const cycle = {
   expectedFailure: true,
   passed: true,
 }
+import { roleFor } from '../plugins/development-workflow/scripts/reviewer.mjs'
 const receipt = {
+  phase: 'code', definitionVersion: roleFor('code').version, observations: {AC1:'db-test'},
   checkedCycles: true,
   revision: 'abc',
   role: 'db',
