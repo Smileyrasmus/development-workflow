@@ -1,0 +1,12 @@
+{
+  "name": "workflow-local",
+  "interface": { "displayName": "Development tools" },
+  "plugins": [
+    {
+      "name": "development-workflow",
+      "source": { "source": "local", "path": "./plugins/development-workflow" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

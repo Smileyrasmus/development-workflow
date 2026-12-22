@@ -1,0 +1,14 @@
+{
+  "name": "development-workflow",
+  "private": true,
+  "description": "Development workflow plugin and test tooling",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.1"
+  }
+}

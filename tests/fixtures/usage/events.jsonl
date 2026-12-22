@@ -1,0 +1,4 @@
+{"runId":"r","projectId":"p","agentId":"root","stage":"plan","phase":"start","at":"2026-12-21T12:00:00Z","sessionId":"s","turnId":"t"}
+{"runId":"r","projectId":"p","agentId":"child","stage":"plan","phase":"delegate","at":"2026-12-21T12:00:00Z","sessionId":"child","turnId":"t","parentId":"root"}
+{"runId":"r","projectId":"p","agentId":"root","stage":"plan","phase":"pause","at":"2026-12-21T12:02:00Z","sessionId":"s","turnId":"t"}
+{"runId":"r","projectId":"p","agentId":"root","stage":"plan","phase":"resume","at":"2026-12-21T12:03:00Z","sessionId":"s2","turnId":"t"}

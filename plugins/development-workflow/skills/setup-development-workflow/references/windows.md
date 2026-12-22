@@ -1,0 +1,5 @@
+# Windows setup
+
+Check winget --version. Offer winget install --exact --id Git.Git or winget install --exact --id OpenJS.NodeJS.LTS only for missing prerequisites. Check versions again in a fresh shell. If unavailable, explain the missing tool and use vendor instructions. Do not bypass network controls.
+
+Using Node ESM import diagnose and runCommand from scripts/doctor.mjs and proposeInstall and applyInstall from scripts/install.mjs. Use proposeInstall(diagnose(runCommand,{openspec:true})). Present each argv, working directory, purpose and scope. Use pnpm for new projects. If missing, offer winget install --exact --id pnpm.pnpm and recheck in a fresh shell. Respect existing lockfiles and workspace boundaries. Stop for conflicting or unsupported managers. Frozen installs can replace node_modules. Pass only explicitly authorised action records to applyInstall. Re-probe after each stage. If a probe fails, report the remaining steps and stop before retrying. Never overwrite an existing incompatible dependency. Offer manual pinned local installation on other platforms.

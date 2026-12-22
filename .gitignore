@@ -1,0 +1,6 @@
+node_modules/
+.development/
+.worktrees/
+*.sqlite*
+.env
+.env.*
