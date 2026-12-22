@@ -1,24 +1,22 @@
-# Review changes through GitHub pull requests
+# Use pull requests for human review
 
 ## Why
 
-Teams need a consistent review path to development and production regardless of where they manage tasks.
+People need a place to capture a gap without committing to a solution. Maintaining a second copy of a specification in an issue creates extra work and makes it unclear which version was approved. Reviewers need the proposed change, its rationale and evidence that it works.
 
 ## What Changes
 
-- GH1 — Select tracking and review independently
-- GH2 — Read and update GitHub Issues safely
-- GH3 — Link without synchronizing
-- GH4 — Route feature and promotion PRs
-- GH5 — Prepare a draft and reconcile retries
-- GH6 — Verify each integration independently
+- Leave GitHub Issues to people. An idea can also start in conversation.
+- Keep requirements and approval in the existing local specification process.
+- Open verified feature and promotion PRs as ready for review. Link to the specification at the reviewed revision.
+- Preserve the existing choice of Markdown or Todoist and the option of local review.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `github-delivery` — Review changes through GitHub pull requests
+- `github-delivery` — Present tested changes for human review and route approved integrations through pull requests.
 
 ## Impact
 
-Draft for human review. See [design](design.md) and [acceptance criteria](specs/github-delivery/spec.md). Existing projects retain their settings until explicit adoption.
+Draft for discussion. See the [design](design.md) and [requirements and scenarios](specs/github-delivery/spec.md). This change adds no issue management, tracker migration or deployment automation.

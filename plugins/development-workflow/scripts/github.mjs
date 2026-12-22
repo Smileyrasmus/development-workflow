@@ -1,0 +1,119 @@
+import { isDeepStrictEqual } from 'node:util'
+import { integrationGate } from './integration.mjs'
+import { revision } from './lifecycle.mjs'
+
+const branch = name => typeof name === 'string' && !name.startsWith('refs/') &&
+  !name.includes('..') && !name.startsWith('-') &&
+  name.split('/').every(part => /^[\w-][\w.-]*$/.test(part) && !part.endsWith('.') && !part.endsWith('.lock'))
+
+function routeFor({ config, repo, feature, promotion = false, branches }) {
+  const { destination, development } = config ?? {}
+  const targets = development === undefined ? [destination] : [destination, development]
+  const source = promotion ? development : feature
+  const target = promotion ? destination : development ?? destination
+  if (config?.review !== 'github' || typeof repo !== 'string' ||
+      !/^[\w-]+\/[\w-][\w.-]*$/.test(repo) || typeof promotion !== 'boolean' ||
+      !Array.isArray(branches) || !branch(source) ||
+      targets.some(t => !branch(t) || branches.filter(b => b === t).length !== 1) ||
+      new Set(targets).size !== targets.length || (!promotion && targets.includes(feature)))
+    throw Error('Invalid or ambiguous GitHub route')
+  return { repo, source, target }
+}
+
+const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value)
+const positive = value => Number.isSafeInteger(value) && value > 0
+
+function verify(data, route) {
+  const { item, head, base, tree, reviewed, checksPassed, independentlyReviewed } = data
+  if (item?.stage !== 'Human review' || !item.spec?.trim() ||
+      revision(item.spec) !== item.approval || item.verifiedCommit !== head ||
+      ![head, base, tree].every(sha) || head === base ||
+      checksPassed !== true || independentlyReviewed !== true ||
+      !isDeepStrictEqual(reviewed, { ...route, head, base, tree }))
+    throw Error('Missing or stale PR verification')
+}
+
+function describe({ description = {}, safeIssue, repo, head }) {
+  const { path, summary, steps, results, risks, rollback } = description
+  // Only the dedicated reference field can mention issues.
+  const fields = [summary, steps, results, risks, rollback]
+  if (!branch(path) || !path.endsWith('.md') ||
+      fields.some(value => typeof value !== 'string' || !value.trim() ||
+        /#\d|\/issues\/\d/i.test(value)) ||
+      (safeIssue !== undefined && !positive(safeIssue)))
+    throw Error('Incomplete or unsafe PR description')
+  return [summary, 'Specification: https://github.com/' + repo + '/blob/' + head + '/' + path,
+    'Verification: ' + steps, 'Results: ' + results, 'Risks: ' + risks,
+    'Rollback: ' + rollback, ...(safeIssue ? ['Refs #' + safeIssue] : [])].join('\n\n')
+}
+
+// Input is a complete, same-repository snapshot of open PRs.
+function matching(remote, route) {
+  if (remote?.complete !== true || !Array.isArray(remote.pulls) ||
+      !remote.pulls.every(pr => pr?.repo === route.repo && branch(pr.source) &&
+        branch(pr.target) && sha(pr.head) && sha(pr.base) && positive(pr.number) &&
+        typeof pr.draft === 'boolean')) return null
+  return remote.pulls.filter(pr => pr.source === route.source && pr.target === route.target)
+}
+
+function publish(data, route) {
+  const { remote, head, base } = data
+  const body = describe(data)
+  const pending = reason => ({ action: 'pending', reason, body })
+  const matches = matching(remote, route)
+  if (!matches) return pending('Refresh the remote snapshot')
+  if (matches.length > 1) return pending('Ambiguous open PRs')
+  const [pr] = matches
+  if (!data.promotion && data.publish === true && !remote.uncertain &&
+      sha(remote.sourceTip) && remote.sourceTip !== head &&
+      data.fastForwardFrom === remote.sourceTip &&
+      (!pr || (pr.head === remote.sourceTip && pr.base === base)))
+    return { action: 'push', ...route, head, body }
+  if (pr) {
+    if (remote.sourceTip !== head || pr.head !== head || pr.base !== base || !positive(pr.number))
+      return pending('PR revisions changed')
+    const url = 'https://github.com/' + route.repo + '/pull/' + pr.number
+    if (pr.draft === false) return { action: 'ready', url, body }
+    if (pr.draft === true && data.convertDraft === true && !remote.uncertain)
+      return { action: 'mark-ready', url, body }
+    return pending('Verify draft status and conversion authority')
+  }
+  if (data.publish !== true || remote.uncertain) return pending('Confirm publication and prior writes')
+  if (remote.sourceTip === null && !data.promotion)
+    return { action: 'push', ...route, head, body }
+  if (remote.sourceTip !== head) return pending('Reconcile remote branch before publication')
+  return { action: 'create', ...route, head, base, draft: false, body }
+}
+
+function integration(data, route) {
+  const { base, head, tree, approval, dependenciesReady, merged, destination } = data
+  const pending = { action: 'pending', reason: 'Refresh integration evidence' }
+  if (data.phase === 'confirm') {
+    if (merged?.merged !== true || !positive(merged.number) || !sha(merged.commit) ||
+        merged.repo !== route.repo || merged.source !== route.source || merged.target !== route.target ||
+        merged.head !== head || merged.base !== base || destination?.repo !== route.repo ||
+        destination.branch !== route.target || destination.tip !== merged.commit ||
+        destination.tree !== tree) return pending
+    return { action: 'integrated', commit: merged.commit }
+  }
+  const { remote } = data
+  const matches = matching(remote, route)
+  if (!matches || remote.uncertain || remote.sourceTip !== head) return pending
+  const [pr] = matches
+  if (matches.length !== 1 || pr.draft !== false || pr.base !== base || pr.head !== head ||
+      !positive(pr.number) || approval?.repo !== route.repo || approval.source !== route.source ||
+      approval.tree !== tree || !integrationGate({
+        destination: route.target, tip: base, revisions: [head],
+        approval, verified: true, dependenciesReady,
+      })) return pending
+  return { action: 'merge', ...route, number: pr.number, head, base }
+}
+
+export function pullRequest(data) {
+  const route = routeFor(data)
+  if (data.phase === 'route') return route
+  verify(data, route)
+  if (data.phase === 'publish') return publish(data, route)
+  if (data.phase === 'integrate' || data.phase === 'confirm') return integration(data, route)
+  throw Error('Unknown PR phase')
+}

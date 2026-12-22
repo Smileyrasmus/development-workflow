@@ -1,0 +1,6 @@
+{
+  "provider": "markdown",
+  "review": "github",
+  "destination": "main",
+  "checks": ["pnpm test", "pnpm run validate", "git diff --check"]
+}

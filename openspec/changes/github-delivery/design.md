@@ -1,17 +1,19 @@
-# Review changes through GitHub pull requests
+# From an idea to a reviewed change
 
-## Selected direction
+## Proposed workflow
 
-Choose one primary tracker and offer optional one-way issue links. Recommend GitHub PRs for GitHub repositories. Use development then production when configured, otherwise the configured main branch. Keep local review available for offline projects.
+Someone notices that setup asks about saved preferences twice. They can mention it in conversation or write a GitHub issue. If they ask the workflow to investigate, the report supplies context. It creates no obligation to implement.
 
-## Proposed details
+For substantial work, prepare and review the full local OpenSpec change. The human approves the specific requirements revision. Follow the existing planning, test and independent review process. Keep work ordering wherever the project already manages it.
 
-| Model | Order and status | Conflicts and duplicates | Merge or reopen |
-| --- | --- | --- | --- |
-| Single tracker | Primary only | One stable task ID | Report for human decision |
-| Optional links | Primary only | Store a reference to an existing issue, deduplicate by repository and number | Show drift without mirroring |
-| Two-way sync (excluded) | Requires precedence rules | Requires paired IDs, conflict resolution and retry history | Could undo human decisions |
+When the implementation reaches human review, present one PR for the outcome. Include the specification in the branch and point to it at the tested commit. Describe what changed, how to try it, test results, risks and rollback. A short “Refs #42” is useful if the person supplied that issue and it is safe to reference. Omit it otherwise.
 
-Start with read-only snapshots and local drafts. Add explicit authorised writes separately. For Issues use the existing five stages as mutually exclusive workflow labels and a human-maintained ordered list of issue references. Unlisted or ambiguous items stay outside execution. Preserve unrelated labels. Keep mappings and remote identities local.
+## Trade-offs
 
-Each PR description lists the task reference safe for its audience, acceptance criteria, scope, tested revisions, checks, risks and rollback. Use non-closing references. Never expose private tracker links without permission. Separate PR review from the tracker adapter and reuse the integration gate for each destination. A promotion can include multiple features. Show the complete difference and block unexpected changes until explicitly reviewed. Deployment and branch protection changes are outside scope.
+People can keep informal reports open, combine several observations into a single outcome or discard ideas. They retain responsibility for issue housekeeping. A PR can appear in the referenced issue timeline, so omit the reference when that connection would be inappropriate.
+
+By the time a feature or promotion reaches human review, its checks and independent review have passed. Open the PR as ready for review and verify that state on GitHub. Human acceptance and permission to merge remain separate decisions.
+
+## Boundaries
+
+Keep the existing local review path for offline projects. For GitHub delivery, use the configured destination and obtain publication authority. Keep the PR description locally while publication is pending. No one needs to set up issue labels, an issue list or a sync service. No changes to branch protection or deployment are proposed.
