@@ -25,17 +25,30 @@ Before preparing an OpenSpec PR, the workflow SHALL identify the selected outcom
 
 The workflow SHALL use a tested, versioned script to preview and prepare the selected changes on an isolated candidate before final PR verification. It SHALL preserve unaffected content, support safe retries and prevent partial results from reaching review.
 
-#### Scenario: Preview and apply the same change
+#### Scenario: Preview the selected change
 
 - **WHEN** the workflow previews a selected change
-- **THEN** report the source and destination revisions, affected requirements, planned file operations, conflicts and intended archive location without modifying tracked files
-- **AND** before applying, check that the inputs still match the preview and rebuild it if they have changed.
+- **THEN** report the source and destination revisions, affected requirements, planned file operations, conflicts and intended archive location without modifying tracked files.
 
-#### Scenario: A run is interrupted or repeated
+#### Scenario: The workflow applies a preview
 
-- **WHEN** preparation fails partway through or resumes after a successful consolidation
-- **THEN** recover or discard only workflow-owned temporary output, preserve user edits and verify the actual state before retrying
-- **AND** produce no duplicate requirement, second archive or additional commit for an already identical result.
+- **WHEN** the workflow is ready to apply a preview
+- **THEN** compare the current inputs with the preview and apply it only if they match.
+
+#### Scenario: Inputs change after preview
+
+- **WHEN** the pre-application check finds that current inputs differ from the preview
+- **THEN** rebuild the preview before applying any changes.
+
+#### Scenario: Preparation is interrupted
+
+- **WHEN** preparation fails partway through
+- **THEN** recover or discard only workflow-owned temporary output, preserve user edits and verify the actual state before retrying.
+
+#### Scenario: Consolidation is repeated
+
+- **WHEN** a retry finds that the existing result already matches the approved change
+- **THEN** leave the requirements, archive and commit history unchanged.
 
 ### Requirement: SC3 Keep current requirements and decision history together
 
@@ -47,11 +60,16 @@ The workflow SHALL apply approved additions, modifications, renames and removals
 - **THEN** include both resulting specifications, the implementation and one complete archive of each selected change in the same PR
 - **AND** preserve unaffected requirements and scenarios, remove the selected active copies and verify the archived requirements still match their approvals.
 
-#### Scenario: A small adjustment is proposed
+#### Scenario: A correction restores specified behavior
 
 - **WHEN** a correction restores behavior already required by the specification
-- **THEN** record the applicable requirement and regression evidence without creating an artificial delta
-- **AND** if the adjustment changes intended behavior instead, require a revised active change or a new focused delta with fresh approval.
+- **THEN** record the applicable requirement and regression evidence without creating a new specification delta.
+
+#### Scenario: An adjustment changes intended behavior
+
+- **WHEN** an adjustment changes what the system is expected to do
+- **THEN** revise the active change or create a focused delta for an integrated capability
+- **AND** obtain fresh human approval of the revised requirements before implementation.
 
 #### Scenario: A delta cannot be applied unambiguously
 
@@ -65,8 +83,12 @@ The workflow SHALL withhold PR creation or update until the consolidated candida
 #### Scenario: A clean merge hides contradictory requirements
 
 - **WHEN** two changes merge textually but prescribe incompatible behavior
-- **THEN** report the conflicting requirements and their consequences, withhold publication and resolve the conflict before repeating affected checks
-- **AND** obtain a human decision and fresh approval if resolution changes approved intent.
+- **THEN** report the conflicting requirements and their consequences, withhold publication and resolve the conflict before repeating affected checks.
+
+#### Scenario: Resolving a conflict changes approved intent
+
+- **WHEN** the proposed resolution changes an approved requirement
+- **THEN** obtain a human decision and fresh approval of the revised requirements before proceeding.
 
 #### Scenario: A verified candidate reaches human review
 
@@ -74,21 +96,29 @@ The workflow SHALL withhold PR creation or update until the consolidated candida
 - **THEN** open or update the ready-for-review PR with the code and consolidated files together
 - **AND** link to the resulting canonical specifications and preserved change history at the tested commit, including a summary of requirement changes and verification results.
 
-#### Scenario: A branch moves or review requests a correction
+#### Scenario: A branch moves after verification
 
 - **WHEN** the head or destination differs from the verified inputs before publication or integration
-- **THEN** invalidate stale evidence, recompute the affected result against the current destination and repeat the necessary checks before proceeding
-- **AND** reuse the existing PR and avoid duplicating its archive.
+- **THEN** invalidate stale evidence, recompute the affected result against the current destination and repeat the necessary checks before proceeding.
+
+#### Scenario: A correction is ready for an existing PR
+
+- **WHEN** a correction passes verification for an open PR
+- **THEN** update that PR without duplicating its archive.
 
 ### Requirement: SC5 Keep specifications aligned at every integration boundary
 
 Each destination SHALL receive the specification changes through the same merge as the corresponding implementation. The workflow SHALL verify the resulting destination tree without requiring a second write. Existing human acceptance and integration permissions SHALL remain separate.
 
-#### Scenario: A feature targets development or main directly
+#### Scenario: A feature PR remains unmerged
 
 - **WHEN** a feature PR is open, rejected or closed without merging
-- **THEN** leave the destination code, canonical specifications and archive untouched
-- **AND** when an authorised merge succeeds, verify all three on the actual destination and report discrepancies without silently repairing it.
+- **THEN** leave the destination code, canonical specifications and archive untouched.
+
+#### Scenario: An authorised feature merge succeeds
+
+- **WHEN** the feature PR merges into development or main
+- **THEN** verify the code, canonical specifications and archive on the actual destination and report discrepancies without silently repairing them.
 
 #### Scenario: Development is promoted to production
 
