@@ -47,11 +47,18 @@ function describe({ description = {}, safeIssue, repo, head }) {
     'Rollback: ' + rollback, ...(safeIssue ? ['Refs #' + safeIssue] : [])].join('\n\n')
 }
 
+// Remote refs are observations, not paths or names we intend to create.
+function remoteRef(name) {
+  return typeof name === 'string' && !name.endsWith('.') &&
+    !/[\x00-\x20\x7f~^:?*[\x5c]|\.\.|@\{/.test(name) &&
+    name.split('/').every(part => part && !part.startsWith('.') && !part.endsWith('.lock'))
+}
+
 // Input is a complete, same-repository snapshot of open PRs.
 function matching(remote, route) {
   if (remote?.complete !== true || !Array.isArray(remote.pulls) ||
-      !remote.pulls.every(pr => pr?.repo === route.repo && branch(pr.source) &&
-        branch(pr.target) && sha(pr.head) && sha(pr.base) && positive(pr.number) &&
+      !remote.pulls.every(pr => pr?.repo === route.repo && remoteRef(pr.source) &&
+        remoteRef(pr.target) && sha(pr.head) && sha(pr.base) && positive(pr.number) &&
         typeof pr.draft === 'boolean')) return null
   return remote.pulls.filter(pr => pr.source === route.source && pr.target === route.target)
 }

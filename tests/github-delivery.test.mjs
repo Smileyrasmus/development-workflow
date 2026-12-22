@@ -125,3 +125,15 @@ test('GH3 malformed snapshots never authorise publication', () => {
   const remote = { ...request.remote, pulls: [{}] }
   assert.equal(run({ ...request, remote }).action, 'pending')
 })
+
+test('GH3 GH5 unrelated valid Git refs do not block publication or integration', () => {
+  const unrelated = { ...pr, number: 44, source: 'feature/c++' }
+  const remote = { ...request.remote, pulls: [unrelated] }
+  assert.equal(run({ ...request, remote }).action, 'create')
+  const approval = { ...reviewed, destination: 'main', tip: base, revisions: [head] }
+  assert.equal(run({ ...request, phase: 'integrate', approval, dependenciesReady: true,
+    remote: { ...remote, pulls: [pr, unrelated] } }).action, 'merge')
+  for (const source of ['a~b', 'a:b', '.bad', 'x/.bad', 'bad.lock', 'bad name', 'a@{b', 'bad\\name']) {
+    assert.equal(run({ ...request, remote: { ...remote, pulls: [{ ...unrelated, source }] } }).action, 'pending')
+  }
+})
