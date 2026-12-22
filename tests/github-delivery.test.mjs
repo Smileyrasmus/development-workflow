@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { preview } from '../plugins/development-workflow/scripts/adopt.mjs'
-import { decide } from '../plugins/development-workflow/scripts/workflow.mjs'
+import { decide, transition } from '../plugins/development-workflow/scripts/workflow.mjs'
 import { revision } from '../plugins/development-workflow/scripts/lifecycle.mjs'
 
 const run = data => decide('pull-request', data)
@@ -154,4 +154,14 @@ test('GH3 an active implementation grant covers its verified feature handoff onl
     const restricted = { ...grant, ...changes }
     assert.equal(run({ ...handoff, grant: restricted, item: { ...verified, startedWith: restricted } }).action, 'pending')
   }
+})
+
+test('GH3 GH5 blocking a verified outcome suspends publication and integration', () => {
+  const grant = { mode: 'task', actions: ['implement'], selected: [{ id: 'one', revision: approval }] }
+  const verified = { ...item, id: 'one', revision: approval, verifiedWith: grant }
+  const blocked = transition(verified, { action: 'reject', verdict: 'BLOCKED' })
+  const held = { ...request, item: blocked, publish: undefined, grant }
+  assert.throws(() => run(held), /verification/)
+  assert.throws(() => run({ ...held, phase: 'integrate' }), /verification/)
+  assert.throws(() => run({ ...request, item: { ...verified, labels: ['needs-input'] } }), /verification/)
 })

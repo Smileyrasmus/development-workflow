@@ -17,3 +17,13 @@ By the time a feature or promotion reaches human review, its checks and independ
 ## Boundaries
 
 Keep the existing local review path for offline projects. For GitHub delivery, the human’s implementation grant includes publication of that outcome’s verified feature branch and ready PR unless explicitly restricted. Approval of a specification alone does not authorise implementation. Keep promotions and merges separate. Keep the PR description locally while publication is pending. No one needs to set up issue labels, an issue list or a sync service. No changes to branch protection or deployment are proposed.
+
+## Decision history
+
+### 2026-12-22 — GH3 publication authority
+
+The initial handoff at `4708859` asked for a separate publication decision. The project owner clarified that an explicit implementation grant includes the verified outcome's final feature push and human-facing PR. Repeating that question adds a stop without changing the authorised scope.
+
+This clarifies “explicit authority” in [GH3](specs/github-delivery/spec.md#requirement-gh3-hand-verified-work-to-a-human-through-a-pull-request). The approved requirements digest begins `d0154825dbc0`. It remains the record of what was approved. The current grant must still cover the same outcome and revision. A spec approval alone, a planning grant, a held task or an explicit local-only restriction cannot publish. GH5 and the Git integration approval requirement still govern merging. Promotion is a separate outcome.
+
+The GH3 grant and GH3/GH5 blocked-work scenarios in [the delivery tests](../../../tests/github-delivery.test.mjs) exercise this decision. The workflow transition tests cover retaining and invalidating verification evidence.

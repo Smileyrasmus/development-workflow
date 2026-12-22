@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import { integrationGate } from './integration.mjs'
 import { revision } from './lifecycle.mjs'
+import { held } from './queue.mjs'
 
 const branch = name => typeof name === 'string' && !name.startsWith('refs/') &&
   !name.includes('..') && !name.startsWith('-') &&
@@ -25,7 +26,7 @@ const positive = value => Number.isSafeInteger(value) && value > 0
 
 function verify(data, route) {
   const { item, head, base, tree, reviewed, checksPassed, independentlyReviewed } = data
-  if (item?.stage !== 'Human review' || !item.spec?.trim() ||
+  if (item?.stage !== 'Human review' || held(item) || !item.spec?.trim() ||
       revision(item.spec) !== item.approval || item.verifiedCommit !== head ||
       ![head, base, tree].every(sha) || head === base ||
       checksPassed !== true || independentlyReviewed !== true ||
