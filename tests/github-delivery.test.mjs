@@ -137,3 +137,21 @@ test('GH3 GH5 unrelated valid Git refs do not block publication or integration',
     assert.equal(run({ ...request, remote: { ...remote, pulls: [{ ...unrelated, source }] } }).action, 'pending')
   }
 })
+
+test('GH3 an active implementation grant covers its verified feature handoff only', () => {
+  const grant = { mode: 'task', actions: ['implement'], selected: [{ id: 'one', revision: approval }] }
+  const verified = { ...item, id: 'one', revision: approval, startedWith: grant }
+  const handoff = { ...request, item: verified, grant, publish: undefined }
+  assert.equal(run(handoff).action, 'create')
+  assert.equal(run({ ...handoff, remote: { ...request.remote, sourceTip: null } }).action, 'push')
+  for (const patch of [
+    { publish: false }, { grant: undefined }, { grant: { ...grant, actions: ['plan'] } },
+    { item: { ...verified, id: 'two' } }, { item: { ...verified, revision: tree } },
+    { promotion: true, config: { ...config, development: 'develop' },
+      reviewed: { ...reviewed, source: 'develop' } },
+  ]) assert.equal(run({ ...handoff, ...patch }).action, 'pending')
+  for (const changes of [{ actions: ['plan'] }, { publish: false }, { selected: [] }]) {
+    const restricted = { ...grant, ...changes }
+    assert.equal(run({ ...handoff, grant: restricted, item: { ...verified, startedWith: restricted } }).action, 'pending')
+  }
+})

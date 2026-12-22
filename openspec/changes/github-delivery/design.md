@@ -16,4 +16,4 @@ By the time a feature or promotion reaches human review, its checks and independ
 
 ## Boundaries
 
-Keep the existing local review path for offline projects. For GitHub delivery, use the configured destination and obtain publication authority. Keep the PR description locally while publication is pending. No one needs to set up issue labels, an issue list or a sync service. No changes to branch protection or deployment are proposed.
+Keep the existing local review path for offline projects. For GitHub delivery, the human’s implementation grant includes publication of that outcome’s verified feature branch and ready PR unless explicitly restricted. Approval of a specification alone does not authorise implementation. Keep promotions and merges separate. Keep the PR description locally while publication is pending. No one needs to set up issue labels, an issue list or a sync service. No changes to branch protection or deployment are proposed.

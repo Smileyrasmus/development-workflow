@@ -52,6 +52,7 @@ export function transition(item, event) {
       delete updated.planHash
     }
     delete updated.verifiedCommit
+    delete updated.verifiedWith
     delete updated.startedWith
     delete updated.stable
     return updated
@@ -118,7 +119,10 @@ export function transition(item, event) {
   }
   if (item.stage === 'Implementing' && action === 'verify') {
     verify('code', event.commit)
-    return move({ stage: 'Human review', verified: true }, { verifiedCommit: event.commit })
+    return move({ stage: 'Human review', verified: true }, {
+      verifiedCommit: event.commit,
+      verifiedWith: structuredClone(grant),
+    })
   }
   throw Error('Unsupported transition')
 }

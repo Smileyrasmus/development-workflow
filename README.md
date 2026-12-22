@@ -15,7 +15,7 @@ Human acceptance, Todoist completion and permission to merge remain separate.
 
 Set `"review": "github"` in development-workflow.json for [ready-for-review pull requests](plugins/development-workflow/skills/development-workflow/references/github.md). Use `"destination": "main"` for a single target. Add `"development": "develop"` to send features to develop and promote through a separate PR to main. Omit review for the existing local workflow.
 
-Keep Markdown or Todoist for work ordering. A human can point to an issue for background. The workflow leaves issues alone. Publication requires explicit authority after testing and independent review.
+Keep Markdown or Todoist for work ordering. A human can point to an issue for background. The workflow leaves issues alone. Authorising implementation includes the final feature push and ready PR after testing and independent review. A local-only instruction overrides that default. Promotion and merging require separate authority.
 
 ## Shared allowance
 

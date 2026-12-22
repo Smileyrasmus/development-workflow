@@ -13,7 +13,7 @@ Load only relevant references. Start with queue for an autonomous grant covering
 - lifecycle — [collaboration, decomposition and planning](references/lifecycle.md)
 - review — [independent verification and correction](references/review.md)
 - integration — [worktrees and combined testing](references/integration.md)
-- pull-request — [GitHub review](references/github.md) when review is github. Resolve the route before branching, publish or reuse a ready PR at Human review with explicit authority, then verify every integration separately. Leave GitHub Issues to humans.
+- pull-request — [GitHub review](references/github.md) when review is github. Resolve the route before branching, use the implementation grant to publish or reuse its verified ready feature PR at Human review, then verify every integration separately. Leave GitHub Issues to humans.
 - providers — [Todoist or Markdown](references/providers.md)
 - queue — [selection, checkpoints and continuation](references/queue.md)
 - migration — [read-only adoption pilot](references/migration.md)

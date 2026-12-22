@@ -63,6 +63,17 @@ function matching(remote, route) {
   return remote.pulls.filter(pr => pr.source === route.source && pr.target === route.target)
 }
 
+// Use the current, still-active grant. A past receipt cannot publish on its own.
+function canPublish({ publish, promotion, grant, item }) {
+  if (publish !== undefined) return publish === true
+  if (promotion || grant?.publish === false || !Array.isArray(grant?.selected) ||
+      !isDeepStrictEqual(grant, item.verifiedWith ?? item.startedWith) ||
+      !item.id || item.revision !== item.approval) return false
+  if (grant.actions !== undefined &&
+      (!Array.isArray(grant.actions) || !grant.actions.includes('implement'))) return false
+  return grant.selected.some(entry => entry.id === item.id && entry.revision === item.approval)
+}
+
 function publish(data, route) {
   const { remote, head, base } = data
   const body = describe(data)
@@ -71,7 +82,8 @@ function publish(data, route) {
   if (!matches) return pending('Refresh the remote snapshot')
   if (matches.length > 1) return pending('Ambiguous open PRs')
   const [pr] = matches
-  if (!data.promotion && data.publish === true && !remote.uncertain &&
+  const authorised = canPublish(data)
+  if (!data.promotion && authorised && !remote.uncertain &&
       sha(remote.sourceTip) && remote.sourceTip !== head &&
       data.fastForwardFrom === remote.sourceTip &&
       (!pr || (pr.head === remote.sourceTip && pr.base === base)))
@@ -85,7 +97,7 @@ function publish(data, route) {
       return { action: 'mark-ready', url, body }
     return pending('Verify draft status and conversion authority')
   }
-  if (data.publish !== true || remote.uncertain) return pending('Confirm publication and prior writes')
+  if (!authorised || remote.uncertain) return pending('Confirm publication and prior writes')
   if (remote.sourceTip === null && !data.promotion)
     return { action: 'push', ...route, head, body }
   if (remote.sourceTip !== head) return pending('Reconcile remote branch before publication')
