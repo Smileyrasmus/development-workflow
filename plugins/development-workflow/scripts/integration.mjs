@@ -72,3 +72,5 @@ export function integrationGate({
 export function historyPolicy({ fixup, dependent, shared, privateBranch }) {
   return fixup && privateBranch && !dependent && !shared ? 'fixup' : 'preserve'
 }
+
+export { consolidate } from './consolidate.mjs'

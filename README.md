@@ -46,3 +46,7 @@ Use Git and a supported Node LTS (minimum 22.20.0) with pnpm 11. Run from the re
 
 See [design](DESIGN.md). Pending changes live in openspec/changes. Validation does not
 grant merge or archive approval. Superpowers is the preferred engineering companion.
+
+## OpenSpec consolidation
+
+[Prepare the specifications and change archive](plugins/development-workflow/skills/development-workflow/references/consolidation.md) in the same feature PR as the code. A project with openspec/config.yaml uses this check unless configured for Markdown. Use the locked OpenSpec 2.4.1 engine. Review changes in meaning independently and keep historical reconciliation in its own PR.

@@ -1,6 +1,7 @@
 {
   "provider": "markdown",
   "review": "github",
+  "mode": "openspec",
   "destination": "main",
   "checks": ["pnpm test", "pnpm run validate", "git diff --check"]
 }

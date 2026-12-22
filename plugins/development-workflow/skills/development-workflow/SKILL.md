@@ -13,6 +13,7 @@ Load only relevant references. Start with queue for an autonomous grant covering
 - lifecycle — [collaboration, decomposition and planning](references/lifecycle.md)
 - review — [independent verification and correction](references/review.md)
 - integration — [worktrees and combined testing](references/integration.md)
+- OpenSpec PRs — [consolidation](references/consolidation.md) before final candidate verification, PR creation or update and integration. Keep historical reconciliation separate.
 - pull-request — [GitHub review](references/github.md) when review is github. Resolve the route before branching, use the implementation grant to publish or reuse its verified ready feature PR at Human review, then verify every integration separately. Leave GitHub Issues to humans.
 - providers — [Todoist or Markdown](references/providers.md)
 - queue — [selection, checkpoints and continuation](references/queue.md)

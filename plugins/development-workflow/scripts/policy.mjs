@@ -6,6 +6,7 @@ export function loadPolicy(root = process.cwd(), machine = {}) {
   const file = path.join(root, 'development-workflow.json')
   const repo = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
   const defaults = { provider: 'markdown', publish: false, merge: false, destination: 'main' }
+  if (fs.existsSync(path.join(root, 'openspec', 'config.yaml'))) defaults.mode = 'openspec'
   return resolvePolicy(defaults, repo, machine)
 }
 
