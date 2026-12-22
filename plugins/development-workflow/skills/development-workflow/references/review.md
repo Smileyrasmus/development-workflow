@@ -1,5 +1,15 @@
 # Review an outcome
 
+## Dedicated reviewer procedure
+
+Use the installed plugin root and pass JSON on standard input. Run `node scripts/workflow.mjs review-input` before dispatch. Include phase, revision, criteria, checks and passed. For spec pass capability and full spec text (one capability per review). Use its LF-normalized SHA-256. For plan include plans and the SHA-256 of JSON.stringify(plans). For code pass the tested commit, cycles and validationKinds. Stop on errors or missing output. Inspect source even when no warnings appear.
+
+Include phase (spec, plan or code) in the normal authorised dispatch request. On dispatch pass result.definition.instructions and version to the isolated reviewer with the report, actual artifacts, scope, constraints and relevant decisions. Keep model selection and specialist rules intact. Use `node scripts/workflow.mjs review-role` with phase to inspect the definition. Self-checks use the same checks where already permitted.
+
+Collect phase, definitionVersion and observations keyed by report unit ID on each independent receipt. Require a concrete finding or verification for each unit across reviewers. Record dispositions keyed by warning ID. Preserve superseded evidence separately. Recompute the report at the gate using the actual artifacts. Return a mixed scenario for correction before human approval.
+
+For regression evaluation see the marketplace repository's reviewer evaluation guide. Never treat fixture test results as live reviewer evaluations.
+
 Use scripts/review.mjs reviewGate(request) for each spec, plan or code revision. Supply phase, risk, actual author identity, revision, criterion IDs in criteria, checks and passed (names), required (specialist coverage names), meaningful and current receipts. Derive applicable checks from repository DoD, changed areas, dependencies and end-to-end effects. Never downgrade repository rules. For low risk routine self-checks set selfChecked only after checking. Meaningful executable behavior always needs independent general coverage. Complex, high, experimental, consequential or unfamiliar work requires independent spec and plan review.
 
 Determine independent and specialist responsibilities before dispatch. Follow [companion guidance](compatibility.md) for each new reviewer. Check role qualifications and binding repository constraints separately from model choice. If a required reviewer cannot be dispatched or a binding selection cannot be satisfied, keep that coverage open and park the review. Missing optional telemetry alone does not invalidate a qualified review. A successful dispatch alone earns no coverage.

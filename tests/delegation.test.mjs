@@ -84,17 +84,21 @@ import { readBatch } from '../plugins/development-workflow/scripts/usage/reader.
 import { openLedger, ingest } from '../plugins/development-workflow/scripts/usage/ledger.mjs'
 import { report } from '../plugins/development-workflow/scripts/usage/report.mjs'
 import { reviewGate } from '../plugins/development-workflow/scripts/review.mjs'
+import { revision } from '../plugins/development-workflow/scripts/lifecycle.mjs'
+import { roleFor } from '../plugins/development-workflow/scripts/reviewer.mjs'
 test('model selection never grants independent or specialist approval', () => {
+  const plans = [{id:'p',inputs:'base',criteria:['behavior'],steps:['do'],checks:['test'],rollback:'undo'}]
   const scope = {
     phase: 'plan',
     risk: 'complex',
-    revision: 'a',
+    plans, revision: revision(JSON.stringify(plans)),
     author: 'worker',
     criteria: ['behavior'],
     required: ['specialist'],
   }
   const receipt = {
-    revision: 'a',
+    revision: scope.revision, phase:'plan', definitionVersion:roleFor('plan').version,
+    observations:{behavior:'tested'},
     criteria: scope.criteria,
     evidence: 'tested',
     reviewer: 'independent',
@@ -333,4 +337,12 @@ test('a child sharing turn and session still collects its first responses', (t) 
     )
     assert.equal(JSON.parse(r.stdout).added, 1, id)
   }
+})
+
+test('RA1 dispatch binds a phase definition only after authorization', () => {
+  for (const phase of ['spec','plan','code']) {
+    assert.deepEqual(run({phase}).result.definition,roleFor(phase))
+    assert.equal(run({phase,authorized:false}).result.definition,undefined)
+  }
+  assert.equal(run({phase:'missing'}).result.action,'park')
 })
