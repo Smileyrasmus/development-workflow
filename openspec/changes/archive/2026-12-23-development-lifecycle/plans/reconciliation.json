@@ -1,0 +1,25 @@
+[
+  {
+    "id": "development-lifecycle",
+    "criteria": [
+      "development-lifecycle"
+    ],
+    "after": [],
+    "inputs": "a3cb6a14b84158f8685516b86ecaf5e0fd098c19",
+    "steps": [
+      "Historical documentation only. Verify explicit approval 3bef2c9f336648e76d39ea086c96e0c90e7f7d92291f3fc357cbc7752a94e44d against the entire LF-normalized delta and current main. Preserve all requirements and scenarios verbatim under Purpose and Requirements in openspec/specs/development-lifecycle/spec.md.",
+      "Archive only the approved proposal, config, plan and intact delta under openspec/changes/archive/2026-12-23-development-lifecycle. Repair inbound and archive-relative links. Leave runtime, unrelated requirements and features untouched.",
+      "Compare canonical body and archived digest to approved source, check moved links and changed paths. Run strict validation, full tests and diff checks on combined result. Independently review before PR."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check",
+      "baseline parity"
+    ],
+    "rollback": "Withdraw the isolated branch or revert the documentation commit without touching the feature branch.",
+    "validationKinds": {
+      "development-lifecycle": "documentation"
+    }
+  }
+]

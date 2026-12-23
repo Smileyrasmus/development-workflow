@@ -30,13 +30,13 @@ A developer captures ideas on a phone, approves what a feature should accomplish
 Each row links directly to the behavioral requirements. Its adjacent proposal explains the rationale. The tenth change was approved at revision 607d3e9. All ten implementations are available for combined review.
 
 1. [Plugin architecture](openspec/changes/plugin-architecture/specs/plugin-architecture/spec.md) — Developers need a reusable Codex workflow that can be shared without distributing the author's local settings.
-2. [Investigations, specs and plans](openspec/changes/development-lifecycle/specs/development-lifecycle/spec.md) — A phone-sized idea can lead to several engineering plans without becoming a tree of Todoist subtasks.
+2. [Investigations, specs and plans](openspec/specs/development-lifecycle/spec.md) — A phone-sized idea can lead to several engineering plans without becoming a tree of Todoist subtasks.
 3. [Risk-based quality and review](openspec/changes/quality-review/specs/quality-review/spec.md) — Independent review needs explicit scope and a way to resolve disagreement without repeated speculative work.
 4. [Worktrees, integrated review and acceptance](openspec/changes/git-integration/specs/git-integration/spec.md) — Humans should test a combined application and report symptoms without diagnosing Git dependencies.
 5. [Task providers and Todoist](openspec/changes/task-providers/specs/task-providers/spec.md) — A phone-friendly backlog should not duplicate engineering state or require hidden subtask metadata.
 6. [Authorised queues and recovery](openspec/changes/autonomous-execution/specs/autonomous-execution/spec.md) — An unattended session should make progress across interruptions without repeatedly polling healthy work or consuming unused allowance for its own sake.
 7. [Local usage accounting](openspec/changes/usage-accounting/specs/usage-accounting/spec.md) — Model, reasoning effort and rework affect cost. Aggregate session totals cannot identify where repeated reviews consume resources.
-8. [Dependency-light onboarding](openspec/changes/project-onboarding/specs/project-onboarding/spec.md) — A new developer should be able to set up a repository without adopting a second language runtime or the original user's personal settings.
+8. [Dependency-light onboarding](openspec/specs/project-onboarding/spec.md) — A new developer should be able to set up a repository without adopting a second language runtime or the original user's personal settings.
 9. [Gaussian Splat migration pilot](openspec/changes/gaussian-migration/specs/gaussian-migration/spec.md) — The existing project combines domain-specific verification with complex subtask and recovery rules. Migration must preserve useful evidence and active work.
 
 10. [Continuous development](openspec/changes/continuous-development/specs/continuous-development/spec.md) — Warn before shared usage becomes scarce and pause managed work at a configurable machine cutoff. See the [proposal](openspec/changes/continuous-development/proposal.md).
