@@ -19,9 +19,19 @@ export function investigation({
   return { depth, question, evidence, stop }
 }
 
+// The host verifies the source and persists the decision outside the work item.
+// This check binds that evidence to the exact outcome and current draft.
+export function approved(item) {
+  const d = item?.decision
+  return present(item?.id) && present(item.spec) && d?.actor === 'human' &&
+    d.decision === 'approved' && d.reviewed === true && present(d.source) &&
+    d.outcome === item.id && d.revision === item.revision &&
+    item.approval === item.revision && revision(item.spec) === item.revision
+}
+
 export function readiness(item, inputs) {
   const blocked = (reason) => ({ ready: false, reason, order: [] })
-  if (!present(item.spec) || revision(item.spec) !== item.approval) return blocked('spec approval')
+  if (!approved(item)) return blocked('spec approval')
   if (!item.criteria?.length || !item.plans?.length) return blocked('missing plan or criteria')
   const todo = new Map(),
     order = [],

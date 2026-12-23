@@ -3,7 +3,7 @@ import { prepareDispatch } from './compatibility.mjs'
 import { coordinate } from './continuity.mjs'
 import fs from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { revision, readiness } from './lifecycle.mjs'
+import { approved, revision, readiness } from './lifecycle.mjs'
 import { reviewGate } from './review.mjs'
 import { inspectReview, roleFor } from './reviewer.mjs'
 import { taskUpdate, boardPlan } from './providers.mjs'
@@ -48,7 +48,10 @@ export function transition(item, event) {
     if (event.verdict === 'BLOCKED')
       return move({ blocked: true }, { blocked: true, stable: false })
     const updated = move({ verdict: event.verdict })
-    if (event.verdict === 'REOPEN_SPEC') delete updated.approval
+    if (event.verdict === 'REOPEN_SPEC') {
+      delete updated.approval
+      delete updated.decision
+    }
     if (event.verdict !== 'REOPEN_IMPLEMENTATION') {
       delete updated.plans
       delete updated.planHash
@@ -59,7 +62,7 @@ export function transition(item, event) {
     delete updated.stable
     return updated
   }
-  if (!item.spec || revision(item.spec) !== item.revision || item.approval !== item.revision)
+  if (!approved(item))
     throw Error('Missing current human approval')
   if (!dependenciesReady(item, event.dependencies)) throw Error('Refresh dependencies')
   if (held(item)) throw Error('Resolve blockers first')

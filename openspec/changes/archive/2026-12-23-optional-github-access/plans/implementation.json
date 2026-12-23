@@ -1,0 +1,45 @@
+[
+  {
+    "id": "optional-github-access",
+    "criteria": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21"
+    ],
+    "after": [],
+    "inputs": "aa74c4ab5f4d8e429f9ee24c743ee0a0ef637b20",
+    "steps": [
+      "G1,G2,G7 First run the relocated package test against the unchanged published plugin. Require optional connector, ON_USE, setup registration and separate GitHub install and disposable local instructions. Implement wiring and docs after red. Label reproduction of 105074d retrospective, without credit for past tests.",
+      "G2–G5,G8–G14,G17–G20 First fail table tests of a pure setup decision helper (no host calls). Drive it from setup guidance. Preview/unattended precede prompts, skip suppresses access, CLI and connector status are explicit, unknown targets never look up or configure, missing access offers local, never persist preferences. Verify decision outputs and read the complete skill for session reuse and branch/authority explanations.",
+      "G6,G15,G16,G21 Fail routing tests for permission, matching identity and repo, absence, denial, uncertainty and skip. Implement fail-closed routing and connect it to GitHub guidance. Verify consent and reconciliation take priority. Smoke install with disposable CODEX_HOME.",
+      "G1 Verify a clean, signed-out temporary CODEX_HOME installation of the final candidate and inspect the resolved setup skill and ON_USE policy. G7 assert README includes marketplace refresh, reinstall, version verification, fresh session and isolated local tests. G9/G11/G14 use a mock host adapter to capture the exact approved actions (offer host flow only after consent, gh auth status without tokens, read-only lookup only of confirmed target), failed/declined paths and absence of calls on skip or preview. Verify skill-to-helper action mapping, G5/G8 separate configuration offer and G18 preserved settings through adoption preview. Do not claim a live OAuth interaction."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped optional-github-access changes before release, preserving recorded decisions and user files.",
+    "validationKinds": {
+      "G7": "documentation"
+    }
+  }
+]

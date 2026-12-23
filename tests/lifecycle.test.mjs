@@ -1,19 +1,17 @@
 import test from 'node:test'
+import { approvedFixture } from './fixtures/approved.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import {
-  revision,
   readiness,
   noteMaintenance,
   investigation,
 } from '../plugins/development-workflow/scripts/lifecycle.mjs'
 test('bind approval, evidence, dependency order and coverage to content', () => {
-  const hash = revision('input')
   const item = {
-    spec: 'input',
-    approval: hash,
+    ...approvedFixture('work', 'input'),
     criteria: ['a', 'b'],
     plans: [
       { id: 'one', criteria: ['a'], after: [] },

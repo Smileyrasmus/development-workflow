@@ -1,6 +1,12 @@
 {
   "name": "development-workflow",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Coordinate scoped engineering work, project setup and local usage reporting.",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-development-workflow/SKILL.md"
+    }
+  },
+  "apps": "./.app.json"
 }
