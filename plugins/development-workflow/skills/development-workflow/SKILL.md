@@ -20,6 +20,10 @@ Load only relevant references. Start with queue for an autonomous grant covering
 - migration — [read-only adoption pilot](references/migration.md)
 - For companion procedures use [compatibility](references/compatibility.md).
 
+## Verify approval before implementation planning
+
+Apply the [human decision check](references/lifecycle.md) at intake for direct, queued and delegated work, including development of this plugin. Without a reviewed draft and verified explicit approval of that revision, stop at specification review. Never start implementation tests, product edits or implementation delegation on a suggestion, status, digest or general grant. Recheck before readiness, start, resume and handoff.
+
 ## Execute a grant
 
 Use node scripts/workflow.mjs with one operation and JSON on standard input. It proposes decisions without mutating Git or the provider. Keep local evidence in the shared run directory. Re-read state on each handoff.

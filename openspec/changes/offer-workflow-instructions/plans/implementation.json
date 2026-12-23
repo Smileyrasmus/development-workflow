@@ -1,0 +1,30 @@
+[
+  {
+    "id": "offer-workflow-instructions",
+    "criteria": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8"
+    ],
+    "after": [],
+    "inputs": "aa74c4ab5f4d8e429f9ee24c743ee0a0ef637b20",
+    "steps": [
+      "A1,A2,A4 First test creation, exact preview and byte-preserving append, repeated setup and equivalent guidance in temp repos. Implement separate proposal and apply helpers. Use human/agent assessment for equivalent or conflicting prose, automatically detect the exact managed rule.",
+      "A3,A6 First test missing or mismatched consent, preview-only, unattended and unknown root. Require interactive authorised adoption, a confirmed Git root and independent exact consent to a displayed path and edit. Keep config and GitHub choices independent.",
+      "A5,A7,A8 First test conflict, symlink or hard link redirection, path replacement and stale snapshots. Recheck identity, bytes and destination before writing, refuse unsafe targets, use exclusive creation or verified descriptor append, verify output. Instruct setup to re-preview and preserve unrelated work. Include this repo's already requested AGENTS.md as an example of equivalent guidance.",
+      "For A3 verify decline preserves absent and existing files and config still applies. A5 require conflict explanation and a newly approved safe preview after resolution. A7 compare redirected target bytes. A8 reject old consent, re-preview, accept the updated edit and check the exact final content. Hold uncertain writes for inspection rather than repeating or removing user data."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped offer-workflow-instructions changes before release, preserving recorded decisions and user files.",
+    "validationKinds": {}
+  }
+]

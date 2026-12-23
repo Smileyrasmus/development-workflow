@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { approvedFixture } from './fixtures/approved.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,19 +23,13 @@ function allowance(used = 12, weekly = 15) {
   }
 }
 const item = (id, stage = 'Spec approved') => ({
-  id,
+  ...approvedFixture(id),
   stage,
-  revision: 'v',
-  approval: 'v',
   after: [],
 })
 const grant = {
   mode: 'queue',
-  selected: [
-    { id: 'a', revision: 'v' },
-    { id: 'b', revision: 'v' },
-    { id: 'c', revision: 'v' },
-  ],
+  selected: ['a','b','c'].map(id => ({ id, revision: item(id).revision })),
 }
 test('execute even when the next approved outcome has no implementation plan', () => {
   const a = item('a', 'Ready to implement'),
@@ -50,7 +45,7 @@ test('execute even when the next approved outcome has no implementation plan', (
   assert.equal(
     selectNext([item('a')], {
       mode: 'plans',
-      selected: [{ id: 'a', revision: 'v', planId: 'one' }],
+      selected: [{ id: 'a', revision: a.revision, planId: 'one' }],
     }).action,
     'stop',
   )
@@ -96,13 +91,14 @@ test('checkpoint only meaningful changes and enforce one owner', (t) => {
   assert.equal(saveCheckpoint(dir, { ...state, updatedAt: 'later' }), false)
   assert.equal(recover(state, { ...state, used: 95 }).action, 'wait')
   assert.equal(recover({ ...state, job: { id: 42 } }, { ...state }).action, 'reconcile')
-  assert.equal(recover(state, { ...state, continuity: allowance(25) }).action, 'resume')
+  const pinned = { ...state, itemId:'a' }
+  assert.equal(recover(pinned, { ...pinned, items:[item('a')], continuity: allowance(25) }).action, 'resume')
   assert.equal(recover(state, { ...state, used: 25, refs: ['other'] }).action, 'reconcile')
 })
 
 test('narrow grants cannot include unselected plans', () => {
   const a = { ...item('a', 'Ready to implement'), plans: [{ id: 'p' }, { id: 'q' }], planId: 'p' }
-  const selected = a.plans.map((p) => ({ id: 'a', revision: 'v', planId: p.id }))
+  const selected = a.plans.map((p) => ({ id: 'a', revision: a.revision, planId: p.id }))
   const limited = { mode: 'plans', selected: selected.slice(0, 1) }
   assert.equal(selectNext([a], limited).action, 'stop')
   assert.deepEqual(selectNext([a], { mode: 'plans', selected }).planIds, ['p', 'q'])
@@ -125,8 +121,8 @@ test('recover requires both windows and reuses verified successful receipts', ()
   assert.equal(recover(state, { ...state, used: 1 }).action, 'wait')
   assert.equal(recover(state, { ...state, continuity: allowance(10, 90) }).action, 'wait')
   const job = { identity: 'job', receiptPath: 'receipt', stopPath: 'stop' }
-  const active = { ...state, job }
-  const live = { ...active, continuity: allowance(), verified: true, terminal: true }
+  const active = { ...state, job, itemId:'a' }
+  const live = { ...active, items:[item('a','Implementing')], continuity: allowance(), verified: true, terminal: true }
   assert.equal(recover(active, live).action, 'reconcile')
   assert.equal(
     recover(active, { ...live, receipt: { identity: 'job', success: true } }).action,

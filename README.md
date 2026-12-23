@@ -13,6 +13,8 @@ Human acceptance, Todoist completion and permission to merge remain separate.
 
 ## GitHub review
 
+Run setup after installation or invoke `$setup-development-workflow` later. Connect GitHub, use an authenticated GitHub CLI, or skip and work locally. Connecting alone leaves the review policy unchanged. Without a confirmed GitHub repository, continue locally without creating a remote or configuring PRs.
+
 Set `"review": "github"` in development-workflow.json for [ready-for-review pull requests](plugins/development-workflow/skills/development-workflow/references/github.md). Use `"destination": "main"` for a single target. Add `"development": "develop"` to send features to develop and promote through a separate PR to main. Omit review for the existing local workflow.
 
 Keep Markdown or Todoist for work ordering. A human can point to an issue for background. The workflow leaves issues alone. Authorising implementation includes the final feature push and ready PR after testing and independent review. A local-only instruction overrides that default. Promotion and merging require separate authority.
@@ -21,20 +23,24 @@ Keep Markdown or Todoist for work ordering. A human can point to an issue for ba
 
 Managed work uses [continuous development](plugins/development-workflow/skills/continuous-development/SKILL.md). Default warnings start at 80% consumed. Development pauses at 90% on either window. Preferences are per machine. Ask setup to change them or request a temporary pair for one run. Fresh host readings are required for unattended work. A same-chat wake requires separate authority and a verified native scheduler. The agent performs the host actions. The scripts do not monitor usage between checks.
 
-## Local installation
+## Install from GitHub
 
-Run from the checkout in a trusted Codex environment.
+Run outside the development checkout. The GitHub-backed marketplace is named `workflow-local`.
 
-    codex plugin marketplace add .
+    codex plugin marketplace add https://github.com/Smileyrasmus/development-workflow.git
     codex plugin add development-workflow@workflow-local
     codex plugin list
 
 Start a fresh session. Ask development-workflow to investigate a local Markdown task.
-Expect one brief and no board updates. For a test installation first point CODEX_HOME
-to an empty disposable directory. Keep the checkout available while using the marketplace.
-To upgrade, record the installed revision, remove the plugin with
-`codex plugin remove development-workflow@workflow-local`, select the reviewed release
-and repeat the add command. For rollback use the recorded release instead.
+Expect one brief and no board updates.
+
+For a stale GitHub installation, confirm the marketplace with `codex plugin marketplace list`.
+Outside the checkout run `codex plugin marketplace upgrade workflow-local` then
+`codex plugin add development-workflow@workflow-local`. Check the installed version in
+the reported cache path and start a fresh session.
+
+For local testing, use a separate shell with `CODEX_HOME` set to an empty disposable
+directory. Run `codex plugin marketplace add .` inside the test checkout and install there.
 
 ## Development
 

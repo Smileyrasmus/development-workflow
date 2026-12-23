@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { approvedFixture } from './fixtures/approved.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,13 +17,10 @@ const grant = {
   ],
 }
 const transition = (item, event) => propose(item, { grant, ...event })
-const first = { id: 'one', stage: 'Human review', approval: hash, revision: hash }
+const first = { ...approvedFixture('one', spec), stage: 'Human review' }
 const second = {
-  id: 'two',
+  ...approvedFixture('two', spec),
   stage: 'Spec approved',
-  spec,
-  approval: hash,
-  revision: hash,
   criteria: ['history'],
   risk: 'high',
 }

@@ -3,6 +3,16 @@ import { integrationGate } from './integration.mjs'
 import { revision } from './lifecycle.mjs'
 import { held } from './queue.mjs'
 
+export function githubTool({ choice = 'connector', denied, uncertain, missing, authorised, original, cli }) {
+  if (uncertain) return 'reconcile'
+  if (denied || !['cli', 'connector'].includes(choice)) return 'hold'
+  if (!missing) return choice
+  if (choice !== 'connector' || authorised !== true) return 'hold'
+  const matches = ['account', 'repo'].every(key =>
+    typeof original?.[key] === 'string' && original[key].trim() && original[key] === cli?.[key])
+  return matches ? 'cli' : 'hold'
+}
+
 const branch = name => typeof name === 'string' && !name.startsWith('refs/') &&
   !name.includes('..') && !name.startsWith('-') &&
   name.split('/').every(part => /^[\w-][\w.-]*$/.test(part) && !part.endsWith('.') && !part.endsWith('.lock'))

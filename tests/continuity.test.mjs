@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { approvedFixture } from './fixtures/approved.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -153,9 +154,7 @@ test('human pause and changed preferences reconcile an existing wake', () => {
 })
 test('managed queue parks a risky step, selects smaller eligible work and respects cutoff', () => {
   const items = ['big', 'small'].map((id) => ({
-    id,
-    revision: 'v',
-    approval: 'v',
+    ...approvedFixture(id),
     stage: 'Spec approved',
   }))
   const grant = { mode: 'queue', selected: items.map(({ id, revision }) => ({ id, revision })) }
@@ -197,8 +196,8 @@ test('bundled coordinator is routed, invoked by managed work and offered by setu
 test('CLI re-reads edited settings before planning and a live host denial stops', (t) => {
   const run = cli(t)
   const data = {
-    items: [{ id: 'a', stage: 'Spec approved', revision: 'v', approval: 'v' }],
-    grant: { mode: 'task', selected: [{ id: 'a', revision: 'v' }] },
+    items: [{ ...approvedFixture('a'), stage: 'Spec approved' }],
+    grant: { mode: 'task', selected: [{ id: 'a', revision: approvedFixture('a').revision }] },
     continuity: current(85),
   }
   const next = () => run('next', data, 'one', 'workflow')
@@ -238,12 +237,10 @@ test('only a verified fired one-shot can be rearmed after a blocked wake', () =>
 })
 test('out-of-scope deferrals do not change wake timing', () => {
   const items = ['a', 'b'].map((id) => ({
-    id,
-    revision: 'v',
-    approval: 'v',
+    ...approvedFixture(id),
     stage: 'Spec approved',
   }))
-  const grant = { mode: 'queue', selected: [{ id: 'a', revision: 'v' }] }
+  const grant = { mode: 'queue', selected: [{ id: 'a', revision: approvedFixture('a').revision }] }
   const continuity = current(85, 82)
   const decision = decide('next', {
     items,

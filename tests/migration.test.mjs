@@ -32,14 +32,18 @@ test('dry run preserves legacy state, no inferred acceptance', () => {
   assert.equal(result.retire, false)
   assert.throws(() => migrate({ ...snapshot, projectId: null }))
 })
-test('unverified evidence blocks retirement', () => {
+test('unverified evidence blocks retirement', (t) => {
   const before = { gates: ['UX', 'E2E'], recovery: 'verified', rounds: 2, tokens: 100 }
   assert.equal(compareRuns(before, { ...before, gates: ['UX'] }).equivalent, false)
   assert.equal(compareRuns(before, { ...before, recovery: 'unknown' }).equivalent, false)
   assert.equal(compareRuns(before, { ...before, rounds: 1, tokens: 90 }).tokenDelta, -10)
   assert.equal(compareRuns({}, {}).equivalent, false)
-  const missing = inventory('.')
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'missing evidence '))
+  t.after(() => fs.rmSync(root, { recursive: true }))
+  const missing = inventory(root)
   assert.ok(missing.missing.includes('AGENTS.md'))
+  fs.writeFileSync(path.join(root, 'AGENTS.md'), 'Project instructions')
+  assert.ok(!inventory(root).missing.includes('AGENTS.md'))
 })
 
 test('approved child retains hierarchy while proposing human review', () => {

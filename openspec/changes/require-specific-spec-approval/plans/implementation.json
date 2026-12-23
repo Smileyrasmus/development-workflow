@@ -1,0 +1,31 @@
+[
+  {
+    "id": "require-specific-spec-approval",
+    "criteria": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "after": [],
+    "inputs": "aa74c4ab5f4d8e429f9ee24c743ee0a0ef637b20",
+    "steps": [
+      "S1,S2,S5 Fail contract checks on direct requests, ambiguity and pre-existing drafts. Update intake, queue, delegation and recovery guidance to demand a reviewed full draft, precise decision and separate grant, preserving chronology. Verify a generic go-ahead leads to drafting, ambiguous replies to clarification and pre-approval code to hold.",
+      "S3,S4,S6 First fail tests for digest-only, stale, wrong outcome, unreviewed and missing-source decisions in selection, readiness and transitions, including resume. Require verified human decision metadata alongside current spec, ID, revision and digest. Migrate synthetic fixtures and document how to load a durable decision, verify its source, reuse valid evidence and keep readiness and authority separate. Check dependency eligibility and reopening.",
+      "Require the host to verify the human decision against its durable source and persist it in shared workflow state before selection. Require item decision fields actor=human, decision=approved, reviewed=true, outcome, revision and nonempty source, cross-checked against the current draft. Test dependenciesReady rejects digest-only approval, queue recovery requires fresh in-scope decision evidence before resuming development or reusing its result, while preserving safe monitoring and non-development continuation. Verify valid reuse without a new prompt and that a wrong grant or missing plan still holds. Test legacy records require reconciliation, never inferred approval."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check"
+    ],
+    "rollback": "Revert the scoped require-specific-spec-approval changes before release, preserving recorded decisions and user files.",
+    "validationKinds": {
+      "S1": "documentation",
+      "S2": "documentation",
+      "S5": "documentation"
+    }
+  }
+]

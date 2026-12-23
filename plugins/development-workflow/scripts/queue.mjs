@@ -4,6 +4,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { sections } from './providers.mjs'
+import { approved } from './lifecycle.mjs'
 
 export const held = (item) =>
   item.blocked ||
@@ -17,8 +18,7 @@ export function dependenciesReady(item, live = []) {
       id !== item.id &&
       matches.length === 1 &&
       !held(d) &&
-      d.revision &&
-      d.approval === d.revision &&
+      approved(d) &&
       (d.integrated === true ||
         (d.stage === 'Human review' && d.stable === true && d.verifiedCommit))
     )
@@ -56,7 +56,7 @@ export function selectNext(items, grant = {}, deferral) {
       park('refresh scope')
       continue
     }
-    if (stage !== 'Next tasks' && item.approval !== item.revision) {
+    if (stage !== 'Next tasks' && !approved(item)) {
       park('missing approval')
       continue
     }
@@ -148,7 +148,7 @@ export function recover(state, live) {
     live.completed ||
     !live.owner ||
     !live.grant ||
-    ['stage', 'run', 'owner', 'grant', 'refs', 'job'].some(
+      ['stage', 'run', 'owner', 'grant', 'refs', 'job', 'itemId'].some(
       (k) => !isDeepStrictEqual(state[k], live[k]),
     )
   )
@@ -161,8 +161,16 @@ export function recover(state, live) {
   if (live.cancelled) return { action: 'reconcile' }
   const continuity = coordinate({ ...live.continuity, state: state.continuity })
   if (continuity.action === 'stop') return { action: 'wait', continuity }
+  if (state.job && live.terminal === false) return { action: 'monitor', continuity }
+  // Only an explicitly non-implementation checkpoint can resume without a decision.
+  if (!['investigate', 'spec', 'Next tasks'].includes(state.stage) || state.itemId) {
+    const items = Array.isArray(live.items) ? live.items : []
+    const selection = selectNext(items, live.grant)
+    if (!state.itemId || selection.id !== state.itemId ||
+        !['plan', 'implement', 'resume', 'correct'].includes(selection.action))
+      return { action: 'reconcile', continuity }
+  }
   if (state.job) {
-    if (live.terminal === false) return { action: 'monitor', continuity }
     if (
       live.terminal !== true ||
       live.receipt?.identity !== state.job.identity ||

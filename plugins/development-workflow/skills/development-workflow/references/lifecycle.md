@@ -1,5 +1,15 @@
 # From idea to executable plans
 
+## Verify the human decision
+
+“Let's do it” or “go ahead” in an idea discussion permits investigation and drafting only. Present the complete reviewed specification. Ask for clarification if the human response could refer to several outcomes or revisions. Require an unambiguous human decision on the presented revision. No particular phrase or human-entered hash is necessary.
+
+Before selecting work, verify the decision against the original human response and the review evidence. Under the shared workflow lock persist a separate decision in the Git common workflow directory. Retain the outcome ID, revision of the full reviewed text, actor "human", decision "approved", reviewed true and a source that identifies the human response. Keep historical records. Never commit private messages. Re-read the current decision and check its source, scope, revision and any later withdrawal before supplying item.decision with those fields, item.spec, item.revision and item.approval (the approved digest). Helpers check consistency only. A digest or self-asserted object cannot authenticate a decision.
+
+Reconcile legacy evidence with the actual decision or hold the item. On changed intent or revoked approval retire the active decision, retaining history. Reuse an unchanged verified decision without asking again, then check grant, dependencies, reviewed plans and current inputs. Every implementation delegate must receive and verify the same approved scope before acting.
+
+Preserve work started without approval as an unapproved draft. Reconstruct the requirements, disclose the sequence and obtain review and approval. Never backdate a decision. A later approval applies prospectively. Continue from the earliest unmet step and label retrospective tests.
+
 Use scripts/lifecycle.mjs as an ESM module. Start with investigation({depth,question,evidence,stop,expensive,authorised}). Quick means repository inspection, standard adds comparisons, deep calls for experiments. Scope expensive operations separately. Return current behavior, alternatives, recommendation, confidence and decisions. A duplicate idea may end here.
 
 For a new outcome record user goal, non-goals, constraints, assumptions, proposed solution, observable criteria with IDs and unresolved decisions. Challenge fixed limits by considering input-derived, configurable, adaptive, bounded or unnecessary alternatives. Explain meaningful trade-offs. Run the internal spec review loop before presenting. Save the human decision separately with revision(specText) using the full requirements in stable path order. A card move alone is insufficient.
