@@ -8,7 +8,7 @@ Other chats and agents can consume the same allowance during a run. In one inter
 
 Bundle a dedicated continuous-development skill. Make the workflow consult it automatically for managed work, including one feature and its independent review. Default to warning at 80% used and pausing at 90% used, leaving headroom for ordinary conversation and safe closeout. These are decision thresholds. Concurrent consumption or a single long operation can skip either threshold.
 
-[Onboarding](../project-onboarding/specs/project-onboarding/spec.md) owns the per-machine preference. [Queue execution](../autonomous-execution/specs/autonomous-execution/spec.md) retains authority, work selection and the single recovery record. [Accounting](../usage-accounting/specs/usage-accounting/spec.md) can explain a disruption without storing account snapshots. The personal skill can remain available outside the plugin. During managed work only the bundled coordinator owns decisions and wake scheduling. Preserve stricter local constraints.
+[Onboarding](../../specs/project-onboarding/spec.md) owns the per-machine preference. [Queue execution](../autonomous-execution/specs/autonomous-execution/spec.md) retains authority, work selection and the single recovery record. [Accounting](../usage-accounting/specs/usage-accounting/spec.md) can explain a disruption without storing account snapshots. The personal skill can remain available outside the plugin. During managed work only the bundled coordinator owns decisions and wake scheduling. Preserve stricter local constraints.
 
 ## Capabilities
 

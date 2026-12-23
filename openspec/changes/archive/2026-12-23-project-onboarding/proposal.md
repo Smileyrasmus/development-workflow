@@ -1,6 +1,6 @@
 # Dependency-light onboarding
 
-See [review status](../../../DESIGN.md#review-amendments), [requirements](specs/project-onboarding/spec.md) and [design overview](../../../DESIGN.md).
+See [review status](../../../../DESIGN.md#review-amendments), [requirements](specs/project-onboarding/spec.md) and [design overview](../../../../DESIGN.md).
 
 ## Why
 
@@ -22,7 +22,7 @@ Default to OpenSpec for substantial projects. Offer Markdown for small ones. Pre
 - Assisted installation
 - Repository adoption
 - Storage boundaries
-- Proposed [machine allowance preferences](../continuous-development/specs/continuous-development/spec.md#requirement-machine-preferences)
+- Proposed [machine allowance preferences](../../continuous-development/specs/continuous-development/spec.md#requirement-machine-preferences)
 - Provider extensions
 - Package manager selection and authorised restoration
 

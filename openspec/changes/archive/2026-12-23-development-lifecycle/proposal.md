@@ -1,6 +1,6 @@
 # Investigations, specs and plans
 
-See [review status](../../../DESIGN.md#review-amendments), [requirements](specs/development-lifecycle/spec.md) and [design overview](../../../DESIGN.md).
+See [review status](../../../../DESIGN.md#review-amendments), [requirements](specs/development-lifecycle/spec.md) and [design overview](../../../../DESIGN.md).
 
 ## Why
 
@@ -30,6 +30,6 @@ Maintain accepted behavior in openspec/specs and proposed deltas under openspec/
 
 ## Baseline review
 
-This proposal covers the lifecycle on main at `2011eb6`. The review recorded in DESIGN.md predates the test-first and validation requirements. The proposed baseline follows the [accepted consolidation procedure](../../specs/pre-pr-spec-consolidation/spec.md) for reviewing an isolated candidate before authorised integration. Stronger runtime checks for approval evidence remain a separate change.
+This proposal covers the lifecycle on main at `2011eb6`. The review recorded in DESIGN.md predates the test-first and validation requirements. The proposed baseline follows the [accepted consolidation procedure](../../../specs/pre-pr-spec-consolidation/spec.md) for reviewing an isolated candidate before authorised integration. Stronger runtime checks for approval evidence remain a separate change.
 
 No implementation, migration, publication or approval is implied by validation.
