@@ -2,7 +2,7 @@
 
 ## Why
 
-Retrospective draft for 105074d against 2011eb6. The implementation predates approval. No decision or test-first history is implied.
+The initial draft at `105074d` predates approval. It was held separately. After approval, the implementation was verified against the published baseline. Tests reproducing the earlier work are retrospective.
 
 ## What Changes
 
@@ -14,4 +14,4 @@ Access is opt-in. Prefer the connector, allow authenticated CLI by choice or aut
 
 ## Impact
 
-Draft for project-onboarding. Human approval pending. No implementation authority recorded.
+The human approved the project-onboarding specification at `aa74c4a` and authorised planning and implementation. The approved LF-normalized SHA-256 is `cce19a0ef493f575fd74e0b6e6573b0d12c6cd90436bf64b9bc6586757485acb`.

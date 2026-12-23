@@ -12,4 +12,4 @@ Before implementation planning, readiness, start or resume, the workflow SHALL v
 
 ## Impact
 
-Draft for development-lifecycle. Human approval pending. No implementation authority recorded.
+The human approved the development-lifecycle specification at `aa74c4a` and authorised planning and implementation. The approved LF-normalized SHA-256 is `dbd6d2f2d9fb79bcbdf35bc55bc8bbf7a6c992f5006d7f15b66a11f9cbe9548f`.
