@@ -29,7 +29,7 @@ A spec SHALL support one or more ordered plans. Split by independently verifiabl
 
 #### Scenario: Three technical steps deliver one import capability
 
-- **WHEN** Three technical steps deliver one import capability
+- **WHEN** three independently verifiable steps with separate recovery boundaries deliver one import capability accepted as a whole
 - **THEN** one task references three plans with dependencies and a final end-to-end check.
 
 ### Requirement: Ready means executable
@@ -38,17 +38,17 @@ Planning SHALL map criteria to work, dependencies, validation, affected speciali
 
 #### Scenario: An earlier feature changes a function signature
 
-- **WHEN** An earlier feature changes a function signature
+- **WHEN** an earlier feature changes a function signature and a minor adaptation preserves the approved intent and plan
 - **THEN** adapt and retest within the approved intent without another product approval.
 
 ### Requirement: Durable knowledge
 
-The workflow SHALL preserve accepted decisions and reusable evidence in versioned docs and reconcile affected requirement deltas at authorised integration. It SHALL NOT infer acceptance from artifact status or archive drafts automatically.
+The workflow SHALL preserve accepted decisions and reusable evidence in versioned docs. For OpenSpec PRs, reconcile approved deltas on the isolated candidate before final PR verification. Only authorised integration updates the destination. The workflow SHALL NOT infer acceptance from artifact status or archive unapproved drafts.
 
 #### Scenario: Two changes alter the same requirement
 
 - **WHEN** Two changes alter the same requirement
-- **THEN** reconcile semantic conflicts and check the integrated result before updating the accepted specification.
+- **THEN** resolve semantic conflicts on the candidate and verify the combined result before updating the destination through authorised integration.
 
 ### Requirement: Opportunistic cleanup
 
@@ -65,7 +65,7 @@ The workflow SHALL group small deferred observations by technical area in shared
 
 #### Scenario: No task provider is connected
 
-- **WHEN** an import fix reveals three unrelated opportunities to consolidate export formatting
+- **WHEN** no task provider is connected and an import fix reveals three unrelated opportunities to consolidate export formatting
 - **THEN** keep one local export-maintenance note, continue the import fix and leave the export code unchanged.
 
 #### Scenario: A serious defect appears
@@ -79,8 +79,13 @@ For each new executable behavior or defect correction, including findings from h
 
 #### Scenario: An unrelated failure
 
-- **WHEN** the test stops because setup is broken or passes without the change
-- **THEN** repair the fixture or reassess the test and reproduce the intended failure before implementing.
+- **WHEN** the test stops because setup is broken
+- **THEN** repair the fixture and reproduce the intended failure before implementing.
+
+#### Scenario: An unexpected pass
+
+- **WHEN** a proposed regression test passes before the change
+- **THEN** reassess the test and the need for the change. Do not implement a fix without reproducing the intended failure.
 
 #### Scenario: A reviewer discovers a defect
 

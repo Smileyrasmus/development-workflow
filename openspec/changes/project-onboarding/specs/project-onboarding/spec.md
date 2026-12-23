@@ -21,7 +21,7 @@ Target Windows for first-release assisted installation and provide diagnostics a
 #### Scenario: Node is unavailable and installation is declined
 
 - **WHEN** Node is unavailable and installation is declined
-- **THEN** offer Markdown without collection, record disabled capabilities and avoid changing the machine.
+- **THEN** offer Markdown without collection, report disabled capabilities and avoid changing the machine.
 
 ### Requirement: Repository adoption
 
@@ -29,7 +29,7 @@ Inspect architecture and test commands, propose DoD, specialist roles, provider 
 
 #### Scenario: An existing repository uses release-managed develop
 
-- **WHEN** An existing repository uses release-managed develop
+- **WHEN** an existing repository designates develop as the workflow destination and reserves promotion to main for its release process
 - **THEN** configure that destination and leave promotion to main outside the workflow.
 
 ### Requirement: Storage boundaries
@@ -39,7 +39,7 @@ Setup SHALL validate writable locations for OS scratch, ignored worktree evidenc
 #### Scenario: One linked worktree is deleted
 
 - **WHEN** One linked worktree is deleted
-- **THEN** other worktrees retain dependency state and the user retains historical usage.
+- **THEN** surviving worktrees retain shared repository state and the user retains historical usage.
 
 ### Requirement: Provider extensions
 
@@ -57,7 +57,12 @@ Setup SHALL prefer pnpm for new projects, preserve existing npm projects and dec
 #### Scenario: Repository uses pnpm
 
 - **WHEN** a pnpm lockfile identifies the project
-- **THEN** check the direct locked OpenSpec version and use frozen installs for restoration.
+- **THEN** check the direct locked OpenSpec version.
+
+#### Scenario: Authorised pnpm restoration
+
+- **WHEN** Windows setup has Node and pnpm available, OpenSpec is selected and declared with a matching lockfile, the local CLI is missing and the user authorises the proposed restoration
+- **THEN** run `pnpm install --frozen-lockfile --ignore-scripts` in the project without changing the lockfile.
 
 #### Scenario: Multiple lockfiles
 
