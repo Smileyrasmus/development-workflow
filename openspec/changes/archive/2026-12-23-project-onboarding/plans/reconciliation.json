@@ -1,0 +1,25 @@
+[
+  {
+    "id": "project-onboarding",
+    "criteria": [
+      "project-onboarding"
+    ],
+    "after": [],
+    "inputs": "a3cb6a14b84158f8685516b86ecaf5e0fd098c19",
+    "steps": [
+      "Historical documentation only. Verify explicit approval 59babada347c08b38a618f7edb42c3e0e1d2adcb6deb49853a9343b341fa7a42 against the entire LF-normalized delta and current main. Preserve all requirements and scenarios verbatim under Purpose and Requirements in openspec/specs/project-onboarding/spec.md.",
+      "Archive only the approved proposal, config, plan and intact delta under openspec/changes/archive/2026-12-23-project-onboarding. Repair inbound and archive-relative links. Leave runtime, unrelated requirements and features untouched.",
+      "Compare canonical body and archived digest to approved source, check moved links and changed paths. Run strict validation, full tests and diff checks on combined result. Independently review before PR."
+    ],
+    "checks": [
+      "pnpm test",
+      "pnpm run validate",
+      "git diff --check",
+      "baseline parity"
+    ],
+    "rollback": "Withdraw the isolated branch or revert the documentation commit without touching the feature branch.",
+    "validationKinds": {
+      "project-onboarding": "documentation"
+    }
+  }
+]

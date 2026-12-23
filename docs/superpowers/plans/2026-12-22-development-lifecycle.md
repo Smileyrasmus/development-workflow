@@ -8,7 +8,7 @@
 
 **Tech stack** — Codex, Git, Node ESM and node:test.
 
-**Spec** — [development-lifecycle](../../../openspec/changes/development-lifecycle/specs/development-lifecycle/spec.md)
+**Spec** — [development-lifecycle](../../../openspec/specs/development-lifecycle/spec.md)
 
 ## Global constraints
 

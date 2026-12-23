@@ -8,7 +8,7 @@
 
 **Tech Stack:** Codex skills, Git, Node.js ESM, node:test and node:assert/strict. OpenSpec 2.4.1 validates requirements.
 
-**Spec:** [Project onboarding](../../../openspec/changes/project-onboarding/specs/project-onboarding/spec.md) and [shared design](../../../DESIGN.md).
+**Spec:** [Project onboarding](../../../openspec/specs/project-onboarding/spec.md) and [shared design](../../../DESIGN.md).
 
 ## Global Constraints
 
