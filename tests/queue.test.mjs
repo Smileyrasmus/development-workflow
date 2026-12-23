@@ -91,7 +91,7 @@ test('checkpoint only meaningful changes and enforce one owner', (t) => {
   assert.equal(saveCheckpoint(dir, { ...state, updatedAt: 'later' }), false)
   assert.equal(recover(state, { ...state, used: 95 }).action, 'wait')
   assert.equal(recover({ ...state, job: { id: 42 } }, { ...state }).action, 'reconcile')
-  const pinned = { ...state, itemId:'a' }
+  const pinned = { ...state, itemId:'a', next:'plan' }
   assert.equal(recover(pinned, { ...pinned, items:[item('a')], continuity: allowance(25) }).action, 'resume')
   assert.equal(recover(state, { ...state, used: 25, refs: ['other'] }).action, 'reconcile')
 })
@@ -121,7 +121,7 @@ test('recover requires both windows and reuses verified successful receipts', ()
   assert.equal(recover(state, { ...state, used: 1 }).action, 'wait')
   assert.equal(recover(state, { ...state, continuity: allowance(10, 90) }).action, 'wait')
   const job = { identity: 'job', receiptPath: 'receipt', stopPath: 'stop' }
-  const active = { ...state, job, itemId:'a' }
+  const active = { ...state, job, itemId:'a', next:'resume' }
   const live = { ...active, items:[item('a','Implementing')], continuity: allowance(), verified: true, terminal: true }
   assert.equal(recover(active, live).action, 'reconcile')
   assert.equal(

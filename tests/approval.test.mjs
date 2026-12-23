@@ -15,6 +15,13 @@ const start = item => transition(item,{action:'start', inputs:'i', grant})
 const state = {run:'r', owner:'me', stage:'Implementing', next:'resume', grant, refs:['test'], itemId:'work'}
 const continuity = {live:{at:Math.floor(Date.now()/1000),allowed:true,windows:[{minutes:300,used:1},{minutes:10080,used:2}]}}
 
+test('S4 S6 recovery cannot resume implementation after the item returned to planning', () => {
+  const saved = {...state,next:'implement',stage:'Ready to implement'}
+  const live = {...saved,continuity,items:[{...row,stage:'Spec approved'}]}
+  assert.equal(recover(saved,live).action,'reconcile')
+  assert.equal(recover(saved,{...live,items:[row]}).next,'implement')
+})
+
 test('S1 S2 S5 direct requests require an unambiguous human decision even for prior work', () => {
   const skill = 'plugins/development-workflow/skills/development-workflow/'
   const instructions = fs.readFileSync(skill+'SKILL.md','utf8')

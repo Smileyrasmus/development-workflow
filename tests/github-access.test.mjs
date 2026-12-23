@@ -66,7 +66,8 @@ test('G5 G8 G18 separate review consent, branch configuration and publication', 
 
 test('G6 G15 G16 G21 no fallback across identity, scope, denial or uncertainty', () => {
   const original = {account:'dev',repo}
-  const input = {choice:'connector', missing:true, authorised:true, original, cli:{...original}}
+  const input = {choice:'connector', missing:true, authorised:true, original,
+    cli:{...original, authenticated:true, access:true, available:true}}
   const tool = x => github.githubTool?.({...input,...x})
   assert.equal(tool({}), 'cli')
   assert.equal(tool({missing:false}), 'connector')
@@ -75,4 +76,15 @@ test('G6 G15 G16 G21 no fallback across identity, scope, denial or uncertainty',
     {cli:{...original,account:'someone'}}, {cli:{...original,repo:'other/project'}},
     {original:{},cli:{}}, {choice:'cli'}]) assert.equal(tool(patch), 'hold')
   assert.equal(tool({uncertain:true}), 'reconcile')
+})
+
+test('G3 G15 G16 G21 skip and denial override uncertain writes, fallback needs live access', () => {
+  const original = {account:'dev',repo}
+  const cli = {...original, authenticated:true, access:true, available:true}
+  const input = {choice:'connector', missing:true, authorised:true, original, cli}
+  for (const patch of [{choice:'skip'}, {denied:true}])
+    assert.equal(github.githubTool({...input,uncertain:true,...patch}),'hold')
+  for (const patch of [{authenticated:false},{available:false},{access:false},
+    {repo:'elsewhere/repo'},{account:'other'},{access:undefined}])
+    assert.equal(github.githubTool({...input,cli:{...cli,...patch}}),'hold')
 })

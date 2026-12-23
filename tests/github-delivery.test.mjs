@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { approvedFixture } from './fixtures/approved.mjs'
 import assert from 'node:assert/strict'
 import { preview } from '../plugins/development-workflow/scripts/adopt.mjs'
 import { decide, transition } from '../plugins/development-workflow/scripts/workflow.mjs'
@@ -35,7 +36,7 @@ test('GH4 select base before branching, never publish directly to a destination'
 })
 
 const spec = 'Requirements', approval = revision(spec)
-const item = { spec, approval, stage: 'Human review', verifiedCommit: head }
+const item = { ...approvedFixture('one',spec), stage: 'Human review', verifiedCommit: head }
 const reviewed = { ...run(route), head, base, tree }
 const description = {
   path: 'openspec/changes/feature/specs/example/spec.md',
@@ -48,6 +49,12 @@ const request = {
   remote: { complete: true, pulls: [], sourceTip: head },
 }
 const pr = { ...run(route), number: 12, head, base, draft: false }
+
+test('S4 digest alone cannot authorise feature handoff', () => {
+  const stale = {...item,decision:undefined}
+  assert.equal(run({...request,item:stale}).action,'pending')
+  assert.throws(()=>run({...request,phase:'integrate',item:stale}),/verification/)
+})
 
 test('GH1 optional reference, no issue state or closing commands', () => {
   const proposal = run(request)

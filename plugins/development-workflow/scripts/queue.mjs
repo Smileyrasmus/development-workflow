@@ -148,7 +148,7 @@ export function recover(state, live) {
     live.completed ||
     !live.owner ||
     !live.grant ||
-      ['stage', 'run', 'owner', 'grant', 'refs', 'job', 'itemId'].some(
+    ['stage', 'run', 'owner', 'grant', 'refs', 'job', 'itemId'].some(
       (k) => !isDeepStrictEqual(state[k], live[k]),
     )
   )
@@ -167,6 +167,7 @@ export function recover(state, live) {
     const items = Array.isArray(live.items) ? live.items : []
     const selection = selectNext(items, live.grant)
     if (!state.itemId || selection.id !== state.itemId ||
+        selection.action !== state.next ||
         !['plan', 'implement', 'resume', 'correct'].includes(selection.action))
       return { action: 'reconcile', continuity }
   }

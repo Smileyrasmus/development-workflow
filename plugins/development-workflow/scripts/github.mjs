@@ -1,13 +1,14 @@
 import { isDeepStrictEqual } from 'node:util'
 import { integrationGate } from './integration.mjs'
-import { revision } from './lifecycle.mjs'
+import { approved, revision } from './lifecycle.mjs'
 import { held } from './queue.mjs'
 
 export function githubTool({ choice = 'connector', denied, uncertain, missing, authorised, original, cli }) {
-  if (uncertain) return 'reconcile'
   if (denied || !['cli', 'connector'].includes(choice)) return 'hold'
+  if (uncertain) return 'reconcile'
   if (!missing) return choice
-  if (choice !== 'connector' || authorised !== true) return 'hold'
+  if (choice !== 'connector' || authorised !== true || cli?.authenticated !== true ||
+      cli.access !== true || cli.available !== true) return 'hold'
   const matches = ['account', 'repo'].every(key =>
     typeof original?.[key] === 'string' && original[key].trim() && original[key] === cli?.[key])
   return matches ? 'cli' : 'hold'
@@ -168,6 +169,10 @@ export function pullRequest(data) {
   if (data.phase === 'route') return route
   verify(data, route)
   verifySpecs(data, route)
+  if (!approved(data.item)) {
+    if (data.phase === 'publish') return { action: 'pending', reason: 'Verify the human specification decision' }
+    throw Error('Missing PR approval verification')
+  }
   if (data.phase === 'publish') return publish(data, route)
   if (data.phase === 'integrate' || data.phase === 'confirm') return integration(data, route)
   throw Error('Unknown PR phase')

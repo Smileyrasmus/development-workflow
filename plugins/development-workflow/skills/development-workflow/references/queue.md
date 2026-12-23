@@ -1,5 +1,7 @@
 # Autonomous execution
 
+For development checkpoints save next as the selected action (plan, implement, resume or correct) and record lower-level steps separately. Reconcile stale actions before resuming.
+
 Follow the [human decision check](lifecycle.md) for each selected item and hard prerequisite. Supply current spec, decision, revision and approval on each snapshot. Record itemId on development checkpoints. On recovery provide fresh live.items and the same itemId, then reconcile any selection change. Monitoring an existing job does not authorise reuse. For investigation and spec drafting only, use stage investigate or spec without a development itemId. Before acting on resume run selection and the applicable readiness checks again.
 
 State the authorised outcomes, stopping boundary and owner up front. Bind the run to stable IDs and exact approved revisions, even for outcomes missing plans. Use scripts/queue.mjs selectNext(items,grant) after each transition. Use a single owner and one worker by default.

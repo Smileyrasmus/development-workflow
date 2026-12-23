@@ -4,6 +4,8 @@ Use this procedure when review is `github`. Keep the selected Markdown or Todois
 
 ## Resolve the route before creating a worktree
 
+Before PR handoff, recheck item.decision against the human source using the [lifecycle procedure](lifecycle.md). Keep uncertain writes pending without remote calls during a skip or denial. Report the specific missing evidence on hold. For CLI fallback require fresh booleans cli.authenticated, cli.access and cli.available for the selected account, target and operation. An account name alone proves none of these.
+
 Use githubTool from installed scripts/github.mjs for remote operations. Respect the session choice (connector, cli or skip). Prefer the connector for PRs, reviews and CI. Pass denied on access denial and uncertain on an unresolved write. For reconcile, verify remote state before retrying. Never repeat an uncertain write through another tool. For hold, leave the operation pending and offer setup if needed. Only mark missing for a capability gap such as watching checks. To switch tools require explicit fallback permission (authorised) and verified original and cli snapshots with matching account and repo. Do not bypass denied access. Use local Git for worktrees, commits and authorised pushes.
 
 Pass JSON to `node scripts/workflow.mjs pull-request`. The helper proposes one action. The agent obtains fresh evidence and performs each authorised step with the connected GitHub tool or authenticated CLI. Do not copy credentials into inputs. Check continuity, project restrictions and the current grant before each step. An operation never grants permission.
